@@ -30,15 +30,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                      | Difficulté rencontrée                                                | Solution trouvée |
-| ----- | ------ | ------------------------------------------------------ | -------------------------------------------------------------------- | ---------------- |
-| 19:42 | 1      | Squelette `liste.html` complété, 3 équipements saisis. | La page validator.w3.org ne fonctionne pas : 503 service unavailable |                  |
-|       | 2      |                                                        |                                                                      |                  |
-|       | 3      |                                                        |                                                                      |                  |
-|       | 4      |                                                        |                                                                      |                  |
-|       | 5      |                                                        |                                                                      |                  |
-|       | 6      |                                                        |                                                                      |                  |
-|       |        |                                                        |                                                                      |                  |
+| Heure | Partie | Actions réalisées                                      | Difficulté rencontrée                                                | Solution trouvée                               |
+| ----- | ------ | ------------------------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------- |
+| 19:42 | 1      | Squelette `liste.html` complété, 3 équipements saisis. | La page validator.w3.org ne fonctionne pas : 503 service unavailable | Rechercher des alternatives de validateur HTML |
+|       | 2      |                                                        |                                                                      |                                                |
+|       | 3      |                                                        |                                                                      |                                                |
+|       | 4      |                                                        |                                                                      |                                                |
+|       | 5      |                                                        |                                                                      |                                                |
+|       | 6      |                                                        |                                                                      |                                                |
+|       |        |                                                        |                                                                      |                                                |
 
 ### Questions posées par le TP
 
@@ -63,12 +63,12 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
+- **Partie / niveau** : partie 1, niveau 1
+- **Essai seul avant le prompt** (durée, résultat) : 1 min, j'ai écrit le lien sur le navigateur mais il y a eu une erreur 503 Service Unavalaible
+- **Prompt envoyé** : Donne moi des alternatives de validateur html
+- **Réponse retenue** (résumé) : Les meilleures alternatives aux validateurs HTML classiques (comme ==le service W3C ou CSS/CSE HTML Validator==)
 - **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) : j'ai tapé CSS/CSE HTML Validator et j'ai cliqué sur le lien https://www.cssportal.com/html-validator/ pour valider mon `liste.html`
 - **Apprentissage** (une phrase, avec vos mots) :
 
 ### Échange n° 2
