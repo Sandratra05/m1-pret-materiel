@@ -1,14 +1,14 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-|                          |                                          |
-| ------------------------ | ---------------------------------------- |
-| **Numéro ETU**           |                                          |
-| **Nom et prénom**        |                                          |
-| **Date**                 |                                          |
-| **Durée réelle**         |                                          |
-| **Dépôt public**         |                                          |
-| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit**       |                                          |
+|                          |                                                 |
+| ------------------------ | ----------------------------------------------- |
+| **Numéro ETU**           | ETU003126                                       |
+| **Nom et prénom**        | RABENANAHARY Sandratra                          |
+| **Date**                 | 21/12/2026                                      |
+| **Durée réelle**         |                                                 |
+| **Dépôt public**         | https://github.com/Sandratra05/m1-pret-materiel |
+| **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`        |
+| **Dernier commit**       |                                                 |
 
 ---
 
@@ -16,13 +16,13 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Compétence                        | 1   | 2   | 3   | 4   |
+| --------------------------------- | --- | --- | --- | --- |
+| Structure d'une page HTML         | ☐   | ☐   | ☐   | ☒   |
+| Formulaire HTML                   | ☐   | ☐   | ☒   | ☐   |
+| CSS (sélecteurs, boîte, priorité) | ☐   | ☐   | ☒   | ☐   |
+| Grille Bootstrap                  | ☐   | ☒   | ☐   | ☐   |
+| Tests responsive                  | ☐   | ☐   | ☒   | ☐   |
 
 ---
 
@@ -30,20 +30,22 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                      | Difficulté rencontrée                                                | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------ | -------------------------------------------------------------------- | ---------------- |
+| 19:42 | 1      | Squelette `liste.html` complété, 3 équipements saisis. | La page validator.w3.org ne fonctionne pas : 503 service unavailable |                  |
+|       | 2      |                                                        |                                                                      |                  |
+|       | 3      |                                                        |                                                                      |                  |
+|       | 4      |                                                        |                                                                      |                  |
+|       | 5      |                                                        |                                                                      |                  |
+|       | 6      |                                                        |                                                                      |                  |
+|       |        |                                                        |                                                                      |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
 
-> Réponse :
+> Réponse : `meta viewport` indique au navigateur mobile d'utiliser la largeur réelle de l'écran. Sans cette balise, le téléphone affiche la page comme sur un ordinateur, puis la réduit : tout devient minuscule. 
+> Il faut séparer `thead` et `tbody` pour avoir une structure logique des balises.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
