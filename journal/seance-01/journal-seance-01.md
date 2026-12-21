@@ -30,15 +30,15 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 Une ligne par étape, remplie pendant le travail.
 
-| Heure | Partie | Actions réalisées                                      | Difficulté rencontrée                                                | Solution trouvée                               |
-| ----- | ------ | ------------------------------------------------------ | -------------------------------------------------------------------- | ---------------------------------------------- |
-| 19:42 | 1      | Squelette `liste.html` complété, 3 équipements saisis. | La page validator.w3.org ne fonctionne pas : 503 service unavailable | Rechercher des alternatives de validateur HTML |
-|       | 2      |                                                        |                                                                      |                                                |
-|       | 3      |                                                        |                                                                      |                                                |
-|       | 4      |                                                        |                                                                      |                                                |
-|       | 5      |                                                        |                                                                      |                                                |
-|       | 6      |                                                        |                                                                      |                                                |
-|       |        |                                                        |                                                                      |                                                |
+| Heure | Partie | Actions réalisées                                                                                                                           | Difficulté rencontrée                                                | Solution trouvée                               |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------- |
+| 19:42 | 1      | Squelette `liste.html` complété, 3 équipements saisis.                                                                                      | La page validator.w3.org ne fonctionne pas : 503 service unavailable | Rechercher des alternatives de validateur HTML |
+| 19:59 | 2      | Squelette `formulaire.html` complété avec ajout de l'en-tête, navigation et pied de page de `liste.html`. Test de validation native réussi. |                                                                      |                                                |
+|       | 3      |                                                                                                                                             |                                                                      |                                                |
+|       | 4      |                                                                                                                                             |                                                                      |                                                |
+|       | 5      |                                                                                                                                             |                                                                      |                                                |
+|       | 6      |                                                                                                                                             |                                                                      |                                                |
+|       |        |                                                                                                                                             |                                                                      |                                                |
 
 ### Questions posées par le TP
 
@@ -49,7 +49,8 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
 
-> Réponse :
+> Réponse : l'`id` est utilisé pour les sélécteurs CSS tandis que `name` est utilise pour les requetes GET et POST des formulaires
+> Le `name` sera utilisé par PHP
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
