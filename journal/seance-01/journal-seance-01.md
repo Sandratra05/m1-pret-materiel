@@ -5,10 +5,10 @@
 | **Numéro ETU**           | ETU003126                                       |
 | **Nom et prénom**        | RABENANAHARY Sandratra                          |
 | **Date**                 | 21/12/2026                                      |
-| **Durée réelle**         |                                                 |
+| **Durée réelle**         | 5h                                              |
 | **Dépôt public**         | https://github.com/Sandratra05/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`        |
-| **Dernier commit**       |                                                 |
+| **Dernier commit**       | Séance 1 : modification journal                 |
 
 ---
 
