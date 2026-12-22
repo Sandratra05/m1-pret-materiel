@@ -8,7 +8,7 @@
 | **Durée réelle**         | 5h                                              |
 | **Dépôt public**         | https://github.com/Sandratra05/m1-pret-materiel |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md`        |
-| **Dernier commit**       | Séance 1 : modification journal                 |
+| **Dernier commit**       | Séance 1 : tag créé et poussé                   |
 
 ---
 
@@ -212,4 +212,4 @@ Pour le défi C (Tailwind), complétez la comparaison :
 - [x] Journal placé dans `journal/seance-01/` du dépôt public
 - [x] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`
 - [x] Sources placées dans `seance-01/`, commits poussés
-- [ ] Tag `seance-01` créé et poussé
+- [x] Tag `seance-01` créé et poussé
