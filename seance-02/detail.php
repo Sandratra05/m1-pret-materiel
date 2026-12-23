@@ -6,12 +6,17 @@ $id_equipement = $_GET['id'];
 
 $equipement = $pdo->query("SELECT * FROM equipements WHERE id = " . $id_equipement)->fetch();
 
+$erreur = '';
+
+if (!$equipement) {
+    $erreur = "Error 404. L'équipement n'existe pas";
+} 
+
 $stmt = $pdo->prepare("SELECT * FROM prets pr WHERE equipement_id = :id Order by date_sortie DESC");
 $stmt->execute(['id' => $equipement['id']]);
 
 $historique = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-var_dump($historique)
 ?>
 
 <!DOCTYPE html>
@@ -52,25 +57,33 @@ var_dump($historique)
         </nav>
         <main>
             <p><a href="liste.php" class="link-body-emphasis"><- Retour à la liste</a></p>
-            <div class="card" style="width: 18rem;">
-                <div class="card-body">
-                    <h5 class="card-title"><?= $equipement['reference'] ?> · <?= $equipement['designation'] ?> <p style="color: <?php if ($equipement['etat'] == "Disponible") {
-                                echo "green";
-                            } else if ($equipement['etat'] == "Prêté") {
-                                echo "orange";
-                            } else if ($equipement['etat'] == "En panne") {
-                                echo "red";
-                            } ?>;"><?= $equipement['etat'] ?></p></h5>
-                    <h6 class="card-subtitle mb-2 text-body-secondary">Salle B12 · acheté en 2023</h6>
-                    <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
-                    <p>Historique des prêts</p>
-                    <ul>
-                        <?php foreach ($historique as $histo) { ?>
-                            <li><?= $histo['emprunteur'] ?> · <?= $histo['date_sortie'] ?> → <?= ($histo['date_retour_effective'] != NULL) ? $histo['date_retour_effective'] : 'Non retourné' ?></li>
-                        <?php } ?>
-                    </ul>
+            <?php if (!empty($erreur)) { ?>
+                <div class="alert alert-danger">
+                    <?= e($erreur) ?>
                 </div>
-            </div>
+            <?php } else { ?>
+                <div class="card" style="width: 18rem;">
+                    <div class="card-body">
+                        <h5 class="card-title"><?= e($equipement['reference']) ?> · <?= e($equipement['designation']) ?> <p style="color: <?php if ($equipement['etat'] == "Disponible") {
+                                    echo "green";
+                                } else if ($equipement['etat'] == "Prêté") {
+                                    echo "orange";
+                                } else if ($equipement['etat'] == "En panne") {
+                                    echo "red";
+                                } ?>;"><?= $equipement['etat'] ?></p></h5>
+                        <h6 class="card-subtitle mb-2 text-body-secondary">Salle B12 · acheté en 2023</h6>
+                        <?php if ($equipement['etat'] == 'Disponible') { ?>
+                            <a href="formulaire.php?equipement=<?= $equipement['id'] ?>" class="btn btn-primary">Emprunter</a>
+                        <?php } ?>
+                        <p>Historique des prêts</p>
+                        <ul>
+                            <?php foreach ($historique as $histo) { ?>
+                                <li><?= e($histo['emprunteur']) ?> · <?= e($histo['date_sortie']) ?> → <?= ($histo['date_retour_effective'] != NULL) ? e($histo['date_retour_effective']) : 'Non retourné' ?></li>
+                            <?php } ?>
+                        </ul>
+                    </div>
+                </div>
+            <?php } ?>
         </main>
 
         <footer>

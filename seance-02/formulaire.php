@@ -100,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdo->commit();
 
-            header('Location: liste.php');
+            header('Location: detail.php?id='.$equipement);
             exit;
 
         } catch (Throwable $e) {
@@ -182,7 +182,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label for="equipement">Équipement</label>
                     <select class="form-select" id="equipement" name="equipement">
                         <?php foreach ($eq_dispo as $eq) { ?>
-                            <option value="<?= $eq['id'] ?>" <?= ($eq['id'] == $equipement_selected) ? 'selected' : '' ?>>
+                            <option value="<?= $eq['id'] ?>" <?= ($eq['id'] == $equipement) ? 'selected' : '' ?>>
                                 <?= e($eq['designation']) ?></option>
                         <?php } ?>
                     </select>

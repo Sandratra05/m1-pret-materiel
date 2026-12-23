@@ -39,6 +39,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:00 | 3      | Ajouter une transaction pour que l'insertion et la mise à jour dans la base soit transactionnelle<br>Redirection vers la page liste<br>Petite modification de la page liste                                       |                       |                  |
 | 21:40 | 4      | Envoi de l'ID de l'équipement pour voir les détails de l'équipement                                                                                                                                               |                       |                  |
 | 21:45 | 4      | Ajout de la requête pour prendre l'historique des prêts d'un équipement et affichage de ce dernier                                                                                                                |                       |                  |
+| 22:00 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée                         |                       |                  |
 
 ### Questions posées par le TP
 
