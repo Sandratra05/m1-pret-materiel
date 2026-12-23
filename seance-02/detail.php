@@ -1,3 +1,13 @@
+<?php
+require __DIR__ . '/inc/db.php'; 
+$pdo = connecter();
+
+$id_equipement = $_GET['id'];
+
+$equipement = $pdo->query("SELECT * FROM equipements WHERE id = " . $id_equipement)->fetch();
+
+?>
+
 <!DOCTYPE html>
 <html lang="fr"data-bs-theme="dark">
 <head>
@@ -38,7 +48,13 @@
             <p><a href="liste.php" class="link-body-emphasis"><- Retour à la liste</a></p>
             <div class="card" style="width: 18rem;">
                 <div class="card-body">
-                    <h5 class="card-title">VP-001 · Vidéoprojecteur <p style="color: green;">Disponible</p></h5>
+                    <h5 class="card-title"><?= $equipement['reference'] ?> · <?= $equipement['designation'] ?> <p style="color: <?php if ($equipement['etat'] == "Disponible") {
+                                echo "green";
+                            } else if ($equipement['etat'] == "Prêté") {
+                                echo "orange";
+                            } else if ($equipement['etat'] == "En panne") {
+                                echo "red";
+                            } ?>;"><?= $equipement['etat'] ?></p></h5>
                     <h6 class="card-subtitle mb-2 text-body-secondary">Salle B12 · acheté en 2023</h6>
                     <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
                     <p>Historique des prêts</p>
