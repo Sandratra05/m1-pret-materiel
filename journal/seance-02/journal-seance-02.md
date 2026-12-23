@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées                                                                                                                                                                                                 | Difficulté rencontrée | Solution trouvée |
 | ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
 | 17:30 | 1      | Compléter les trous des trois fichier.<br>Execution de php init.php et le message affiche bien 4 équipements.<br>Verification que data/pret.sqlite n'est pas versionné.<br>Taper `php init.php` une deuxieme fois |                       |                  |
-|       | 2      |                                                                                                                                                                                                                   |                       |                  |
+| 18:05 | 2      | Compléter les trous du fichier `liste.html`.<br>Intégration de la pastille en ajoutant une condition.                                                                                                             |                       |                  |
 |       | 3      |                                                                                                                                                                                                                   |                       |                  |
 |       | 4      |                                                                                                                                                                                                                   |                       |                  |
 |       | 5      |                                                                                                                                                                                                                   |                       |                  |
@@ -49,7 +49,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse : Il n'y a pas de différence entre  `<?= ... ?>` et `<?php echo ... ?>`,  `<?= ... ?>` est juste une écriture différente de `<?php echo ... ?>`
+> On mets `(int)` devant `$eq['id']` pour assurer que la valeur de id soit un entier
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
