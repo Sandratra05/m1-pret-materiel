@@ -38,6 +38,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 19:40 | 3      | Ajout de la validation du formulaire et renvoi des erreurs                                                                                                                                                        |                       |                  |
 | 21:00 | 3      | Ajouter une transaction pour que l'insertion et la mise à jour dans la base soit transactionnelle<br>Redirection vers la page liste<br>Petite modification de la page liste                                       |                       |                  |
 | 21:40 | 4      | Envoi de l'ID de l'équipement pour voir les détails de l'équipement                                                                                                                                               |                       |                  |
+| 21:45 | 4      | Ajout de la requête pour prendre l'historique des prêts d'un équipement et affichage de ce dernier                                                                                                                |                       |                  |
 
 ### Questions posées par le TP
 

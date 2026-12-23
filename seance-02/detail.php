@@ -6,6 +6,12 @@ $id_equipement = $_GET['id'];
 
 $equipement = $pdo->query("SELECT * FROM equipements WHERE id = " . $id_equipement)->fetch();
 
+$stmt = $pdo->prepare("SELECT * FROM prets pr WHERE equipement_id = :id Order by date_sortie DESC");
+$stmt->execute(['id' => $equipement['id']]);
+
+$historique = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+var_dump($historique)
 ?>
 
 <!DOCTYPE html>
@@ -59,8 +65,9 @@ $equipement = $pdo->query("SELECT * FROM equipements WHERE id = " . $id_equipeme
                     <a href="formulaire.php" class="btn btn-primary">Emprunter</a>
                     <p>Historique des prêts</p>
                     <ul>
-                        <li>Rakoto · 12/11 → 14/11</li>
-                        <li>Rasoa  · 03/11 → 05/11</li>
+                        <?php foreach ($historique as $histo) { ?>
+                            <li><?= $histo['emprunteur'] ?> · <?= $histo['date_sortie'] ?> → <?= ($histo['date_retour_effective'] != NULL) ? $histo['date_retour_effective'] : 'Non retourné' ?></li>
+                        <?php } ?>
                     </ul>
                 </div>
             </div>
