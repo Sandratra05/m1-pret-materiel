@@ -40,6 +40,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:40 | 4      | Envoi de l'ID de l'équipement pour voir les détails de l'équipement                                                                                                                                               |                       |                  |
 | 21:45 | 4      | Ajout de la requête pour prendre l'historique des prêts d'un équipement et affichage de ce dernier                                                                                                                |                       |                  |
 | 22:00 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée                         |                       |                  |
+| 22:15 | 5      | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives                                        |                       |                  |
 
 ### Questions posées par le TP
 
@@ -61,6 +62,16 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
 > Réponse :
+> En-tête : 7 lignes
+> Navigation : 24 lignes
+> Pied de page : 5 lignes
+> 
+> La différence entre `include` et `require` c'est que require est vraiment un besoin de la page, si le fichier dans `require` a des erreurs alors toute la page ne fonctionnera pas. Mais si `include` plante, ca n'affecte pas totalement la page. (ca ne bloque pas la page)
+> 
+> Si le projet grandit, il devient difficile de savoir d'ou proviennent les variables, et ou vont les variables, leurs utilites dans le code etc... donc ce sera difficile de debugger à un certain moment
+
+
+
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -107,13 +118,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** : 
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** : Partie 5, niveau 2
+- **Essai seul avant le prompt** (durée, résultat) : 10min, Je n'ai pas su comment faire pour garder les pages actives de la navigation.
+- **Prompt envoyé** : j'ai effacer les codes redondants et je les ai mis dans un fichier php pour ensuite faire include
+mais pourtant, par exemple pour la navigation, il y a les pages actives etc. comment je fais our que ca reste dynamique ?
+- **Réponse retenue** (résumé) : je peux utiliser une variable qui est `$_SERVER['PHP_SELF]` qui va retourner le nom du fichier qui exécute le script
+- **Réponse rejetée ou modifiée**, avec la raison : elle m'a envoyé avec un code redondant (plusieurs conditions if)
+- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) : j'ai directement testé dans le navigateur et ca fonctionne
+- **Apprentissage** (une phrase, avec vos mots) : 
 
 ### Échange n° 2
 
