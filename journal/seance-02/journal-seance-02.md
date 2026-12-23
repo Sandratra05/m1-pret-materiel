@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 18:30 | 3      | Ajout de la requête et dynamisation des équipements                                                                                                                                                               |                       |                  |
 | 19:20 | 3      | Présélection d'un équipement mis dans l'URL                                                                                                                                                                       |                       |                  |
 | 19:40 | 3      | Ajout de la validation du formulaire et renvoi des erreurs                                                                                                                                                        |                       |                  |
-|       | 6      |                                                                                                                                                                                                                   |                       |                  |
+| 21:00 | 3      | Ajouter une transaction pour que l'insertion et la mise à jour dans la base soit transactionnelle<br>Redirection vers la page liste<br>Petite modification de la page liste                                       |                       |                  |
 |       | 7      |                                                                                                                                                                                                                   |                       |                  |
 
 ### Questions posées par le TP
@@ -54,7 +54,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse : Il ne se passe rien si on actualise après un enregistrement parce que les données sont sauvegardées dans la base. Le résultat serait toujours le même sans redirection car c'est transactionnel, et en plus la redirection se passe après le commit
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
@@ -68,14 +68,14 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ## 3. Tests du formulaire (partie 3)
 
-| Test | Résultat observé | Conforme au cahier des charges ? |
-|---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Test                                                                             | Résultat observé                                                                                                                                                                                                                                        | Conforme au cahier des charges ? |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| Formulaire vide                                                                  | Le navigateur me dit de compléter le champ du Nom de l'emprunteur (plus exactement : Veuillez compléter ce champ)                                                                                                                                       | Oui                              |
+| E-mail invalide                                                                  | Le navigateur me dit : "Veuillez saisir une adresse e-mail valide"                                                                                                                                                                                      | Oui                              |
+| Retour antérieur à la sortie                                                     | L'exception que j'ai écrit est levée : "La date de retour ne peut pas être antérieure à la date de sortie."                                                                                                                                             | Oui                              |
+| Prêt valide : prêt enregistré, état de l'équipement modifié                      | Cela marche très bien, sans aucune erreur                                                                                                                                                                                                               | Oui                              |
+| Actualisation (F5) après enregistrement                                          | Il n'y a aucun changement, le résultat reste le même                                                                                                                                                                                                    | Oui                              |
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | Je ne vois que les équipements disponible alors je ne peux pas choisir un équipement déjà prêté, mais lorsque je change la valeur du champ dans les outils de développement, mon exception est levée : "L'équipement sélectionné n'est pas disponible." | Oui                              |
 
 ---
 

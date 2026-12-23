@@ -55,8 +55,12 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
                         </tr>
                     </thead>
                     <tbody>
-                        <?php if (count($equipements) > 0) { ?>
-                            <p>Aucun équipement</p>
+                        <?php if (count($equipements) === 0) { ?>
+                            <tr>
+                                <td colspan="4" class="text-center">
+                                    Aucun équipement
+                                </td>
+                            </tr>
                         <?php } else { foreach ($equipements as $eq): ?>
                             <tr>
                             <td><?= e($eq['reference']) ?></td>
