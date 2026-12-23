@@ -3,6 +3,8 @@ require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 
+$equipement_selected = $_GET['equipement'] ?? null;
+
 $stmt = $pdo->prepare("SELECT * FROM equipements WHERE etat = :etat");
 $stmt->execute(['etat' => 'Disponible']);
 $eq_dispo = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -62,7 +64,7 @@ $eq_dispo = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <label for="equipement">Équipement</label>
                     <select class="form-select" id="equipement" name="equipement">
                         <?php foreach ($eq_dispo as $eq) { ?>
-                            <option value="<?= $eq['id'] ?>"><?= $eq['designation'] ?></option>
+                            <option value="<?= $eq['id'] ?>" <?= ($eq['id'] == $equipement_selected) ? 'selected' : '' ?>> <?= $eq['designation'] ?></option>
                         <?php } ?>
                     </select>
                 </div>
