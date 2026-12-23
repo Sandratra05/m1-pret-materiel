@@ -3,14 +3,72 @@ require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
 
-$equipement_selected = $_GET['equipement'] ?? null;
+$equipement = $_GET['equipement'] ?? null;
 
 $stmt = $pdo->prepare("SELECT * FROM equipements WHERE etat = :etat");
 $stmt->execute(['etat' => 'Disponible']);
 $eq_dispo = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// var_dump($eq_dispo);
+$nom = '';
+$email = '';
+$date_sortie = '';
+$date_retour = '';
+$remarques = '';
+
+$erreurs = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $nom = trim($_POST['emprunteur'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $equipement = $_POST['equipement'] ?? '';
+    $date_sortie = $_POST['date_sortie'] ?? '';
+    $date_retour = $_POST['date_retour'] ?? '';
+    $remarques = trim($_POST['remarques'] ?? '');
+
+    if ($nom === '') {
+        $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
+    }
+
+    if ($email === '') {
+        $erreurs[] = "L'adresse e-mail est obligatoire.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "L'adresse e-mail n'est pas valide.";
+    }
+
+    if ($date_sortie === '') {
+        $erreurs[] = "La date de sortie est obligatoire.";
+    }
+
+    if ($date_retour === '') {
+        $erreurs[] = "La date de retour est obligatoire.";
+    }
+
+    if ($date_sortie !== '' && $date_retour !== '' && $date_retour < $date_sortie) {
+        $erreurs[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
+    }
+
+    if ($equipement === '') {
+        $erreurs[] = "Veuillez choisir un équipement valide.";
+    } else {
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM equipements WHERE id = :id AND etat = :etat");
+        $stmt->execute([
+            'id' => $equipement,
+            'etat' => 'Disponible'
+        ]);
+
+        if ($stmt->fetchColumn() == 0) {
+            $erreurs[] = "L'équipement sélectionné n'est pas disponible.";
+        }
+    }
+
+    if (empty($erreurs)) {
+        echo "Toutes les informations sont valides !";
+    }
+}
 ?>
+
+
 
 <!DOCTYPE html>
 <html lang="fr" data-bs-theme="dark">
@@ -49,15 +107,25 @@ $eq_dispo = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </nav>
         <main>
             <h2>Nouveau prêt</h2>
-            <form action="#" method="post">
+            <?php if (!empty($erreurs)) { ?>
+                <div class="alert alert-danger">
+                    <strong>Veuillez corriger les erreurs suivantes :</strong>
+                    <ul class="mb-0">
+                        <?php foreach ($erreurs as $erreur) { ?>
+                            <li><?= e($erreur) ?></li>
+                        <?php } ?>
+                    </ul>
+                </div>
+            <?php } ?>
+            <form action="formulaire.php" method="post">
 
                 <div class="mb-3">
                     <label for="emprunteur">Nom de l'emprunteur</label>
-                    <input type="text" class="form-control" id="emprunteur" name="emprunteur" required>
+                    <input type="text" class="form-control" id="emprunteur" name="emprunteur" value="<?= $nom ?>" required>
                 </div>
                 <div class="mb-3">
                     <label for="email">E-mail</label>
-                    <input type="email" class="form-control" id="email" name="email" required>
+                    <input type="email" class="form-control" id="email" name="email" value="<?= $email ?>" required>
                 </div>
 
                 <div class="mb-3">    
@@ -71,16 +139,16 @@ $eq_dispo = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <div class="row mb-3">
                     <div class="col">
                         <label for="date_sortie">Date de sortie</label>
-                        <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+                        <input type="date" class="form-control" id="date_sortie" name="date_sortie" value="<?= $date_sortie ?> " required>
                     </div>
                     <div class="col">        
                         <label for="date_retour">Retour prévu</label>
-                        <input type="date" class="form-control" id="date_retour" name="date_retour" required>                        
+                        <input type="date" class="form-control" id="date_retour" name="date_retour" value="<?= $date_retour ?> " required>                        
                     </div>
                 </div>
 
                 <div class="form-floating mb-3">
-                    <textarea class="form-control" placeholder="Remarques" id="remarques" style="height: 100px"></textarea>
+                    <textarea class="form-control" placeholder="Remarques" id="remarques" style="height: 100px"><?= $remarques ?></textarea>
                     <label for="remarques">Remarques</label>
                 </div>
 
