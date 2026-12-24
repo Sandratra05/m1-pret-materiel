@@ -42,6 +42,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 22:00 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée                         |                       |                  |
 | 22:15 | 5      | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives                                        |                       |                  |
 | 10:15 | 6      | Ajouter un champ de recherche et modifier la requête SQL<br>Tester la requête avec la concaténation puis tester avec une requête préparée                                                                         |                       |                  |
+| 10:35 | 6      | Suppression de l'échappement dans le nom de l'emprunteur dans `detail.php`<br>Enregistrement d'un prêt au nom de `<script>alert('XSS')</script>`<br>Re-ajout de l'échappement et vérification des pages           |                       |                  |
 
 ### Questions posées par le TP
 
