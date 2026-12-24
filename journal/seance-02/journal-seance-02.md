@@ -76,7 +76,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : Une requête préparée sert à proteger l'application contre les injections SQL seulement, et l'échappement HTML sert a proteger l'application contre les attaques XSS donc ils ne sont pas interchangeables.
 
 ---
 
@@ -111,11 +111,14 @@ $stmt->execute(['q'=> '%'. $q .'%']);
 
 ### Expérience B : faille XSS
 
-- **Ligne de code sans échappement** :
-- **Valeur enregistrée** :
-- **Comportement observé dans la page** :
-- **Explication** :
-- **Correction appliquée et résultat** :
+- **Ligne de code sans échappement** : 
+```php
+<li><?= $histo['emprunteur'] ?> · <?= e($histo['date_sortie']) ?> → <?= ($histo['date_retour_effective'] != NULL) ? e($histo['date_retour_effective']) : 'Non retourné' ?></li>
+```
+- **Valeur enregistrée** : `<script>alert('XSS')</script>`
+- **Comportement observé dans la page** : Dès que j'arrive sur la page de détail, il y a une alerte XSS qui s'affiche.
+- **Explication** : PHP lit le code petit à petit, et quand il voit le nom et que c'est une balise <script></script>, il exécute directement ce dernier.
+- **Correction appliquée et résultat** : j'ai ajouté l'échappement et mtn, le nom de l'emprunteur devient : <script>alert('XSS')</script>
 
 ---
 
