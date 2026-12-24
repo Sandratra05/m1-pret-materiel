@@ -41,6 +41,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 21:45 | 4      | Ajout de la requête pour prendre l'historique des prêts d'un équipement et affichage de ce dernier                                                                                                                |                       |                  |
 | 22:00 | 4      | Affichage d'erreur 404 si l'id n'existe pas<br>Ajout d'une condition où le bouton "Emprunter" s'affiche que lorsque l'équipement est disponible<br>Requête préparée et affichage échappée                         |                       |                  |
 | 22:15 | 5      | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives                                        |                       |                  |
+| 10:15 | 6      | Ajouter un champ de recherche et modifier la requête SQL<br>Tester la requête avec la concaténation puis tester avec une requête préparée                                                                         |                       |                  |
 
 ### Questions posées par le TP
 
@@ -96,11 +97,17 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ### Expérience A : injection SQL
 
-- **Requête avec concaténation** (copiez la ligne de code) :
-- **Recherche normale** (valeur saisie et résultat) :
-- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication :
-- **Correction appliquée** (copiez la ligne de code) :
-- **Résultat après correction** :
+- **Requête avec concaténation** (copiez la ligne de code) : `$sql = "SELECT * FROM equipements WHERE designation LIKE '%" . $q . "%' ORDER BY reference";`
+- **Recherche normale** (valeur saisie et résultat) : Cam -> Affiche l'équipement caméra
+- **Recherche `' OR '1'='1`** : requête obtenue, résultat affiché, explication : `SELECT * FROM equipements WHERE designation LIKE '%' OR '1'=1%' ORDER BY reference`, toutes les équipements sont affichés, 
+- **Correction appliquée** (copiez la ligne de code) : 
+```php
+$sql = "SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference";
+  
+$stmt = $pdo->prepare($sql);
+$stmt->execute(['q'=> '%'. $q .'%']);
+```
+- **Résultat après correction** : Rien ne s'affiche dans la liste. Il est donc écrit "Aucun équipement" dans le tableau
 
 ### Expérience B : faille XSS
 

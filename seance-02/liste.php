@@ -1,7 +1,14 @@
 <?php
 require __DIR__ . '/inc/db.php';
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll(PDO::FETCH_ASSOC);
+$q = $_GET['q'] ?? '';
+
+$sql = "SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute(['q'=> '%'. $q .'%']);
+
+$equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
@@ -20,6 +27,12 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
         <?php include("inc/header.php"); ?>
         <main>
             <h2>Équipements</h2>
+            <form method="GET" action="liste.php" class="mb-3">
+                <input type="text" name="q" placeholder="Rechercher une désignation..."
+                    value="<?= e($q) ?>" class="form-control mb-2">
+
+                <button type="submit" class="btn btn-primary">Rechercher</button>
+            </form>
             <div class=" table-responsive">
 
                 <table class="table table-striped table-hover">
