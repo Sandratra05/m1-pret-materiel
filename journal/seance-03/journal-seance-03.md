@@ -55,7 +55,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : L'operateur `...` permet de transmettre chaque élément du tableau comme un argument distinct.
+> Il faut distinguer 404 et 405 car ils disent deux choses differentes : 404 pour dire que la page est introuvable, tandis que 405 pour dire qu'on ne peut pas faire cette action (GET ou POST)
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
