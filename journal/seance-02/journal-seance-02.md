@@ -43,6 +43,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 22:15 | 5      | Création de `header.php` et `footer.php` pour mettre la navigation et le footer<br>Include de ces derniers dans les fichiers pour les utiliser<br>Garder les pages actives                                        |                       |                  |
 | 10:15 | 6      | Ajouter un champ de recherche et modifier la requête SQL<br>Tester la requête avec la concaténation puis tester avec une requête préparée                                                                         |                       |                  |
 | 10:35 | 6      | Suppression de l'échappement dans le nom de l'emprunteur dans `detail.php`<br>Enregistrement d'un prêt au nom de `<script>alert('XSS')</script>`<br>Re-ajout de l'échappement et vérification des pages           |                       |                  |
+| 16:45 | 7      | Modification de la requête de recherche<br>Ajout du select pour les états des équipements<br>Tester la recherche complète<br>Compléter le journal et les captures                                                 |                       |                  |
+|       |        |                                                                                                                                                                                                                   |                       |                  |
 
 ### Questions posées par le TP
 
@@ -157,17 +159,28 @@ mais pourtant, par exemple pour la navigation, il y a les pages actives etc. com
 Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| ---------------------- | ------------- | ---------- | ---------------- |
+|                        |               |            |                  |
 
 ---
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : 
+	- J'ai d'abord modifié la requête SQL
+		```sql
+		SELECT * FROM equipements WHERE designation LIKE :q AND etat LIKE :etat ORDER BY reference
+		```
+	- J'ai ensuite modifié le execute :
+		```php
+		$stmt->execute(['q'=> '%'. $q .'%', 'etat' => '%'. $etat .'%']);
+		```
+	- J'ai ensuite ajouté le select des états
+	- J'ai testé ensuite si la recherche fonctionne
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+	La recherche fonctionne très bien.
+- **Limites constatées** : J'ai encore écrit les états en dur.
 
 ---
 
@@ -175,15 +188,16 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> GET est utilisé pour récuperer des données dans la base de données ou depuis une page vers un autre page. Par exemple dans `liste.php`, l'input recherche va envoyer des données vers elle-même, et elle peut accéder à ces données depuis `$_GET`
+> POST est utilisé pour insérer ou modifier des données dans la base de données. Par exemple dans `formulaire.php`, on insère les données du prêt dans la base.
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Une requête préparée est plus sure en ce qui concerne les injections SQL (on ne peut pas envoyer des requêtes qui peuvent dysfonctionner la base de données.) 
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> `htmlspecialchars` permet à des balises html d'être de vraies string. Par exemple, `<h1>Hello !</h1>` le navigateur ne mets pas Hello ! en h1 mais mets vraiment les caractères comme elles sont.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
@@ -191,43 +205,46 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **5. Différence entre `include` et `require`**
 
-> 
+> `include` ne bloque pas la page s'il n'est pas chargé ou s'il y a des erreurs dans son contenu.
+> `require` bloque la page car la page a vraiment besoin de lui pour fonctionner.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> Les requêtes sont tous dans les pages, en dur. Et il pourrait donc y avoir plusieurs requêtes SQL dans une seule page et ce n'est pas scalable.
+> `formulaire.php` a un défaut car il envoi les données du formulaire à lui-même. 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Les requêtes prépares 
+- **Une notion encore floue** : Les syntaxes pour la connexion avec PDO.
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : db.php, ligne 7
+	db.php, ligne 9
+- **Part du travail assistée par l'IA** (estimation en %) : 30%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1. Les requêtes SQL directement dans la page
+  2. Les pages qui traitent eux-mêmes les traitements d'un formulaire. 
+  3. La connexion PDO reste toujours ouvert.
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Compétence                             | 1   | 2   | 3   | 4   |
+| -------------------------------------- | --- | --- | --- | --- |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐   | ☐   | ☒   | ☐   |
+| Connexion et requêtes avec PDO         | ☐   | ☐   | ☒   | ☐   |
+| Requêtes préparées                     | ☐   | ☐   | ☒   | ☐   |
+| Traitement d'un formulaire POST        | ☐   | ☐   | ☐   | ☒   |
+| Échappement et failles XSS             | ☐   | ☒   | ☐   | ☐   |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [x] `php init.php` recrée la base sans erreur
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-02/` du dépôt public
+- [x] Captures dans `journal/seance-02/captures/`
+- [x] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
 - [ ] Tag `seance-02` créé et poussé

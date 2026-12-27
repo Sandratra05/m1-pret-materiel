@@ -2,11 +2,12 @@
 require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 $q = $_GET['q'] ?? '';
+$etat = $_GET['etat'] ?? '';
 
-$sql = "SELECT * FROM equipements WHERE designation LIKE :q ORDER BY reference";
+$sql = "SELECT * FROM equipements WHERE designation LIKE :q AND etat LIKE :etat ORDER BY reference";
 
 $stmt = $pdo->prepare($sql);
-$stmt->execute(['q'=> '%'. $q .'%']);
+$stmt->execute(['q'=> '%'. $q .'%', 'etat' => '%'. $etat .'%']);
 
 $equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -30,6 +31,11 @@ $equipements = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <form method="GET" action="liste.php" class="mb-3">
                 <input type="text" name="q" placeholder="Rechercher une désignation..."
                     value="<?= e($q) ?>" class="form-control mb-2">
+                <select class="form-control mb-3" name="etat" id="etat">
+                    <option value="Disponible" <?= "Disponible" === $etat ? 'selected' : '' ?> >Disponible</option>
+                    <option value="Prêté" <?= "Prêté" === $etat ? 'selected' : '' ?> >Prêté</option>
+                    <option value="En panne" <?= "En panne" === $etat ? 'selected' : '' ?> >En panne</option>
+                </select>
 
                 <button type="submit" class="btn btn-primary">Rechercher</button>
             </form>
