@@ -35,14 +35,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                  | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 18:00 | 1      | Mettre les lignes de codes dans `public/index.php`<br>Tester et vérifier les requêtes.                                                                                                                                                             |                       |                  |
-| 18:06 | 1      | Compléter les trous de la fonctions `chemin_courant()`<br>Mettre `chemin_courant()` dans `public/index.php` pour tester si ça fonctionne comme il faut.                                                                                            |                       |                  |
-| 18:10 | 1      | Déclaration des constantes dans `src/config.php`<br>Déplacement de `inc/db.php` vers `src/db.php`<br>Tester si la fonction connecter() fonctionne encore<br>Regarder la documentation de PDO pour que la connexion ne s'ouvre pas à chaque requête |                       |                  |
-|       | 2      |                                                                                                                                                                                                                                                    |                       |                  |
-|       | 5      |                                                                                                                                                                                                                                                    |                       |                  |
-|       | 6      |                                                                                                                                                                                                                                                    |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                       | Difficulté rencontrée                                                              | Solution trouvée                                                                                                           |
+| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 18:00 | 1      | Mettre les lignes de codes dans `public/index.php`<br>Tester et vérifier les requêtes.                                                                                                                                                                                  |                                                                                    |                                                                                                                            |
+| 18:06 | 1      | Compléter les trous de la fonctions `chemin_courant()`<br>Mettre `chemin_courant()` dans `public/index.php` pour tester si ça fonctionne comme il faut.                                                                                                                 |                                                                                    |                                                                                                                            |
+| 18:10 | 1      | Déclaration des constantes dans `src/config.php`<br>Déplacement de `inc/db.php` vers `src/db.php`<br>Tester si la fonction connecter() fonctionne encore<br>Regarder la documentation de PDO pour que la connexion ne s'ouvre pas à chaque requête                      |                                                                                    |                                                                                                                            |
+| 18:30 | 2      | Compléter les trous de `routes.php` et `router.php`<br>Modifier `index.php` pour rendre utiliser les fichiers dans `src/` et la fonction `repartir()`<br>                                                                                                               | J'ai eu du mal à compléter les trous car je ne savais pas les syntaxes à compléter | J'ai demandé à l'IA de m'expliquer ce que fait les lignes de codes, et de m'éclaircir sur les points que je dois compléter |
+| 18:45 | 2      | Création des actions provisoires dans `actions.php` pour qu'ils retournent seulement les noms des fonctions et les valeurs des paramètres.<br>Création de la fonction `erreur()` dans `templates/` pour afficher correctement les erreurs dans la fonction `repartir()` |                                                                                    |                                                                                                                            |
+| 19:07 | 2      | Tester `/`, `/equipements`, `/equipements/3`, `/equipements/abc`, `/prets/nouveau`, et un POST vers `/equipements`                                                                                                                                                      |                                                                                    |                                                                                                                            |
 
 ### Questions posées par le TP
 
@@ -98,13 +98,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 2, niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : 12 min, j'ai fait des recherches sur la documentation de PHP mais je n'arrive pas à compléter correctement les trous.
+- **Prompt envoyé** : est-ce que tu pourrais me completer les ___ et m'expliquer pourquoi il faut remplir avec ca et comment ca fonctionne ? 
+- **Réponse retenue (résumé)** : (\d+) pour capturer des identifiant numérique dans l'URL,
+`preg_match` permet de savoir si l'URL correspond à une expression régulière.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : 
+- **Apprentissage (une phrase, avec vos mots)** : Je sais maintenant l'utilité et l'utilisation de `preg_match` 
 
 ### Échange n° 2
 

@@ -1,14 +1,13 @@
 <?php
 // header('Content-Type: text/plain; charset=UTF-8');
-// include('../src/helpers.php');
-include('../src/db.php');
+require_once __DIR__ . '/../src/helpers.php';
+require_once __DIR__ . '/../src/db.php';
+require_once __DIR__ . '/../src/actions.php';
+require_once __DIR__ . '/../src/router.php';
 
-$pdo = connecter();
+$routes = require __DIR__ . '/../src/routes.php';
 
-$sql = "SELECT * FROM equipements";
-$stmt = $pdo->query($sql);
-$data = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+repartir($_SERVER['REQUEST_METHOD'], chemin_courant(), $routes);
 // var_dump($data);
 // echo 'Méthode : ' . $_SERVER['REQUEST_METHOD'] . "\n";
 // echo 'URI      : ' . $_SERVER['REQUEST_URI'] . "\n";
