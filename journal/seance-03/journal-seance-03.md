@@ -43,6 +43,14 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 18:30 | 2      | Compléter les trous de `routes.php` et `router.php`<br>Modifier `index.php` pour rendre utiliser les fichiers dans `src/` et la fonction `repartir()`<br>                                                                                                               | J'ai eu du mal à compléter les trous car je ne savais pas les syntaxes à compléter | J'ai demandé à l'IA de m'expliquer ce que fait les lignes de codes, et de m'éclaircir sur les points que je dois compléter |
 | 18:45 | 2      | Création des actions provisoires dans `actions.php` pour qu'ils retournent seulement les noms des fonctions et les valeurs des paramètres.<br>Création de la fonction `erreur()` dans `templates/` pour afficher correctement les erreurs dans la fonction `repartir()` |                                                                                    |                                                                                                                            |
 | 19:07 | 2      | Tester `/`, `/equipements`, `/equipements/3`, `/equipements/abc`, `/prets/nouveau`, et un POST vers `/equipements`                                                                                                                                                      |                                                                                    |                                                                                                                            |
+| 19:10 | 3      | Recherche sur `extract`, `ob_start` et `ob_get_clean`.<br>Mettre les fonctions dans `src/helpers`                                                                                                                                                                       |                                                                                    |                                                                                                                            |
+| 22:30 | 3      | Reprendre les requêtes dans les pages et mettre dans `actions.php`<br>Mettre `header.php` et `footer.php` dans `templates/layout.php`                                                                                                                                   |                                                                                    |                                                                                                                            |
+| 22:45 | 3      | Création de la fonction `vue()`<br>                                                                                                                                                                                                                                     | Je ne savais pas vraiment utiliser extract, ob_start et ob_get_clean               | J'ai fait des recherches avec l'aide de l'IA pour m'expliquer les fonctionnements des ces trois points                     |
+| 23:12 | 3      | Création du gabarit `liste.php` (copier le contenu de `liste.php` de la séance 2 et adapter selon le cahier de charge). <br>Tester si la liste fonctionne bien.                                                                                                         |                                                                                    |                                                                                                                            |
+| 23:30 | 3      | Création du gabarit `detail.php`. <br>Tester si le retour fonctionne bien.                                                                                                                                                                                              |                                                                                    |                                                                                                                            |
+| 23:40 | 3      | Création du gabarit `erreur.php`                                                                                                                                                                                                                                        |                                                                                    |                                                                                                                            |
+| 23:50 | 3      | Création du gabarit `formulaire.php`. Tester si ça les erreurs levées fonctionnent.<br>Tester si l'insertion fonctionne bien.                                                                                                                                           |                                                                                    |                                                                                                                            |
+| 00:00 | 3      | Suppressions des pages                                                                                                                                                                                                                                                  |                                                                                    |                                                                                                                            |
 
 ### Questions posées par le TP
 
@@ -60,7 +68,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+> Réponse : Un seul fichier est accessible directement depuis le navigateur (`index.php`).
+> L'en-tête et le pied de page étaient réécrits dans toutes les pages, maintenant ils sont réécrits qu'une seule fois.
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -110,13 +119,13 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 3, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 18 min, Je ne savais pas du tout comment utiliser `extract()`, `ob_start()` et `ob_get_clean()`, malgré plusieurs minutes de recherche.
+- **Prompt envoyé** : c'est quoi extract(), ob_start() et ob_get_clean() ?? et comment les utiliser dans une fonction PHP ?
+- **Réponse retenue (résumé)** : `extract` transforme les clés d'un tableau associatifs en variables PHP, `ob_start` mets tout cela en mémoire et `ob_get_clean` récupère le contenu de ce mémoire et la vide
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : A 3, ils peuvent créer un système MVC avec PHP.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
