@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../templates/erreur.php';
 function repartir(string $methode, string $chemin, array $routes): void
 {
     $chemin_connu = false;
