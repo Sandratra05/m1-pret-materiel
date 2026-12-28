@@ -34,7 +34,7 @@ class Equipement
 
         $stmt->execute(['id' => $id]);
 
-        if ($stmt->fetch() !== 0) {
+        if ($stmt->fetch() !== false) {
             return true;
         }
         return false;
