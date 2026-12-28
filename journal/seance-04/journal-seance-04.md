@@ -48,7 +48,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 15:51 | 3      | Tester si toutes les pages fonctionnent bien comme dans la séance 3                                                                                                                                          |                       |                  |
 | 18:54 | 4      | Ecrire le script de test dans `modeles.php`                                                                                                                                                                  |                       |                  |
 | 19:20 | 5      | Ajouter une fonction `diffDatesEnJours` dans `helpers.php`<br>Ajouter la condition dans `valider` pour la validation du formulaire.                                                                          |                       |                  |
-|       |        |                                                                                                                                                                                                              |                       |                  |
+| 19:30 | 5      | Vérifier les notes des `grep`                                                                                                                                                                                |                       |                  |
 
 ### Questions posées par le TP
 
@@ -75,7 +75,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+> Réponse : 2 fichiers : `helpers.php` et `Pret.php`. Par rapport à celui de la séance 2, il est plus facile de lire le code, et plus facile à maintenir si plus tard il y a des mises à jour de la règle de gestion.
 
 ---
 
@@ -84,9 +84,9 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Test                                                        | Résultat observé                               | Conforme à l'attendu ? |     |     |
 | ----------------------------------------------------------- | ---------------------------------------------- | ---------------------- | --- | --- |
 | Nombre de vérifications écrites et nombre réussies          | 10 vérifications écrites et 10 nombre réussies | Oui                    |     |     |
-| `grep -rn "Database" app/Controllers app/Views`             |                                                |                        |     |     |
-| `grep -rnE "echo                                            | <html                                          | <div" app/Models`      |     |     |
-| `grep -rnE "\$_GET                                          | \$_POST" app/Models app/Views`                 |                        |     |     |
+| `grep -rn "Database" app/Controllers app/Views`             | Il n'y a rien du tout                          | Oui                    |     |     |
+| `grep -rnE "echo\|<html\|<div" app/Models`                  | Il n'y a rien du tout                          | Oui                    |     |     |
+| `grep -rnE "\$_GET\|\$_POST" app/Models app/Views`          | Il n'y a rien du tout                          | Oui                    |     |     |
 | Routes de la séance 3 conservées (codes 200, 404, 405, 302) |                                                |                        |     |     |
 
 ---
