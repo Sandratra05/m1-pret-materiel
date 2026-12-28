@@ -44,7 +44,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 14:40 | 3      | Ecriture de `AccueilController.php` avec la methode `index()`<br>Tester si ca fonctionne                                                                                                                     |                       |                  |
 | 14:58 | 3      | Ecriture de `EquipementController.php` avec les methodes `liste()` et `detail($id)`<br>Modification de `Equipement.php` pour ajouter l'état dans la recherche.<br>Tester si la liste et le détail fonctionne |                       |                  |
 | 15:21 | 3      | Ecriture de `Pret.php` avec la methode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)` et `rendre($id)`                                                                                    |                       |                  |
-|       |        |                                                                                                                                                                                                              |                       |                  |
+| 15:40 | 3      | Ecriture de `PretController.php` avec les methodes `formulaire()`, `enregistrer()`, `retour($id)`                                                                                                            |                       |                  |
+| 15:51 | 3      | Tester si toutes les pages fonctionnent bien comme dans la séance 3                                                                                                                                          |                       |                  |
 
 ### Questions posées par le TP
 
@@ -61,7 +62,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+> Réponse : La méthode `erreur()` du contrôleur de base est publique car dans toute l'application il affiche les erreurs 404 et 405, s'il est `protected` on ne pourrait pas l'appeler.
+> La validation dans le modèle permet au contrôleur d’être plus léger et simple, mais aussi les règles de prêt reste au même endroit. 
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 

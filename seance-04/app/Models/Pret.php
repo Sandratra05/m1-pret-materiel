@@ -127,13 +127,13 @@ class Pret
 
             $pdo->commit();
 
-            return $id;
+            return $pret['equipement_id'];
         } catch (\Throwable $erreur) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
 
-            throw $erreur;
+            return false;
         }
     }
 }
