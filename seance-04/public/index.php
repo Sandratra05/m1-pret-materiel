@@ -1,12 +1,12 @@
 <?php
 require __DIR__ . '/../config/config.php';
-require RACINE . '/app/autoload.php';
-require RACINE . '/app/helpers.php';
+require __DIR__ . '/../app/autoload.php';
+require __DIR__ . '/../app/helpers.php';
 
 use App\Core\Request;
 use App\Core\Router;
 
-$routeur = new Router(require RACINE . '/config/routes.php');
+$routeur = new Router(require __DIR__ . '/../config/routes.php');
 $routeur->repartir(new Request());// session_start();
 // require_once __DIR__ . '/../src/helpers.php';
 // require_once __DIR__ . '/../src/db.php';
