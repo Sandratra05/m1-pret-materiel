@@ -2,6 +2,7 @@
 namespace App\Models;
 
 use App\Core\Database;
+use App\Core\Validateur;
 
 class Pret
 {
@@ -17,45 +18,38 @@ class Pret
 
     public static function valider(array $valeurs): array
     {
-        $erreurs = [];
-
-        $emprunteur = trim($valeurs['emprunteur'] ?? '');
-        $email = trim($valeurs['email'] ?? '');
+        $validateur = new Validateur();
+    
+        $emprunteur = $valeurs['emprunteur'] ?? '';
+        $email = $valeurs['email'] ?? '';
         $dateSortie = $valeurs['date_sortie'] ?? '';
         $dateRetour = $valeurs['date_retour'] ?? '';
         $idEquipement = $valeurs['equipement'] ?? '';
-
-        if ($emprunteur === '') {
-            $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
+    
+        $emprunteurRenseigne = $validateur->obligatoire($emprunteur, "Le nom de l'emprunteur est obligatoire.");
+    
+        $emailRenseigne = $validateur->obligatoire($email, "L'adresse e-mail est obligatoire.");
+        $validateur->email($email, "L'adresse e-mail n'est pas valide.");
+    
+        $dateSortieRenseignee = $validateur->obligatoire($dateSortie, "La date de sortie est obligatoire.");
+        $dateSortieValide = $validateur->date($dateSortie, "La date de sortie n'est pas valide.");
+    
+        $dateRetourRenseignee = $validateur->obligatoire($dateRetour, "La date de retour est obligatoire.");
+        $dateRetourValide = $validateur->date($dateRetour, "La date de retour n'est pas valide.");
+    
+        if ($dateSortieRenseignee && $dateRetourRenseignee && $dateSortieValide && $dateRetourValide) {
+            if ($dateRetour < $dateSortie) {
+                $validateur->ajouterErreur("La date de retour ne peut pas être antérieure à la date de sortie.");
+            } elseif (diffDatesEnJours($dateSortie, $dateRetour) > 14) {
+                $validateur->ajouterErreur("Un prêt ne peut pas dépasser les 14 jours.");
+            }
         }
-
-        if ($email === '') {
-            $erreurs[] = "L'adresse e-mail est obligatoire.";
-        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = "L'adresse e-mail n'est pas valide.";
-        }
-
-        if ($dateSortie === '') {
-            $erreurs[] = 'La date de sortie est obligatoire.';
-        }
-
-        if ($dateRetour === '') {
-            $erreurs[] = 'La date de retour est obligatoire.';
-        }
-
-        if ($dateSortie !== '' && $dateRetour !== '' && $dateRetour < $dateSortie) {
-            $erreurs[] = 'La date de retour ne peut pas être antérieure à la date de sortie.';
-        }
-
-        if (diffDatesEnJours($dateSortie, $dateRetour) > 14) {
-            $erreurs[] = 'Un prêt ne peut pas dépasser les 14 jours';
-        }
-
+    
         if ($idEquipement === '' || !ctype_digit((string) $idEquipement) || !Equipement::estDisponible((int) $idEquipement)) {
-            $erreurs[] = 'Veuillez choisir un équipement disponible.';
+            $validateur->ajouterErreur('Veuillez choisir un équipement disponible.');
         }
-
-        return $erreurs;
+    
+        return $validateur->erreurs();
     }
     public static function enregistrer(array $valeurs): int
     {

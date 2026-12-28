@@ -32,23 +32,24 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                                                                                            | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ---------------- |
-| 10:57 | 1      | Completer les trous de `Database.php` et `Equipement.php`                                                                                                                                                    |                       |                  |
-| 11:02 | 1      | Ecrire les méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)` et `decompte()` dans `Equipement.php`                                                                          |                       |                  |
-| 13:41 | 2      | Regarder les documentations sur `spl_autoload_register`<br>Compléter les trous de `autoload.php` et `public/index.php`                                                                                       |                       |                  |
-| 13:50 | 2      | Ecrire `essai.php` qui va appeler `Equipement::tous()`<br>Tester si cela fonctionne avec `php init.php` et ensuite `php essai.php`<br>Suppresions de essai.php                                               |                       |                  |
-| 14:01 | 3      | Ecriture de `Request.php` avec les methodes `methode()`, `chemin()`, `get($cle)` et `post($cle)`                                                                                                             |                       |                  |
-| 14:17 | 3      | Ecriture de `Controller.php` avec les methodes `vue()`, `rediriger()` et `erreur()`.                                                                                                                         |                       |                  |
-| 14:30 | 3      | Ecriture de `Router.php`                                                                                                                                                                                     |                       |                  |
-| 14:40 | 3      | Ecriture de `AccueilController.php` avec la methode `index()`<br>Tester si ca fonctionne                                                                                                                     |                       |                  |
-| 14:58 | 3      | Ecriture de `EquipementController.php` avec les methodes `liste()` et `detail($id)`<br>Modification de `Equipement.php` pour ajouter l'état dans la recherche.<br>Tester si la liste et le détail fonctionne |                       |                  |
-| 15:21 | 3      | Ecriture de `Pret.php` avec la methode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)` et `rendre($id)`                                                                                    |                       |                  |
-| 15:40 | 3      | Ecriture de `PretController.php` avec les methodes `formulaire()`, `enregistrer()`, `retour($id)`                                                                                                            |                       |                  |
-| 15:51 | 3      | Tester si toutes les pages fonctionnent bien comme dans la séance 3                                                                                                                                          |                       |                  |
-| 18:54 | 4      | Ecrire le script de test dans `modeles.php`                                                                                                                                                                  |                       |                  |
-| 19:20 | 5      | Ajouter une fonction `diffDatesEnJours` dans `helpers.php`<br>Ajouter la condition dans `valider` pour la validation du formulaire.                                                                          |                       |                  |
-| 19:30 | 5      | Vérifier les notes des `grep`                                                                                                                                                                                |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                                                    | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 10:57 | 1      | Completer les trous de `Database.php` et `Equipement.php`                                                                                                                                                                                                            |                       |                  |
+| 11:02 | 1      | Ecrire les méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)` et `decompte()` dans `Equipement.php`                                                                                                                                  |                       |                  |
+| 13:41 | 2      | Regarder les documentations sur `spl_autoload_register`<br>Compléter les trous de `autoload.php` et `public/index.php`                                                                                                                                               |                       |                  |
+| 13:50 | 2      | Ecrire `essai.php` qui va appeler `Equipement::tous()`<br>Tester si cela fonctionne avec `php init.php` et ensuite `php essai.php`<br>Suppresions de essai.php                                                                                                       |                       |                  |
+| 14:01 | 3      | Ecriture de `Request.php` avec les methodes `methode()`, `chemin()`, `get($cle)` et `post($cle)`                                                                                                                                                                     |                       |                  |
+| 14:17 | 3      | Ecriture de `Controller.php` avec les methodes `vue()`, `rediriger()` et `erreur()`.                                                                                                                                                                                 |                       |                  |
+| 14:30 | 3      | Ecriture de `Router.php`                                                                                                                                                                                                                                             |                       |                  |
+| 14:40 | 3      | Ecriture de `AccueilController.php` avec la methode `index()`<br>Tester si ca fonctionne                                                                                                                                                                             |                       |                  |
+| 14:58 | 3      | Ecriture de `EquipementController.php` avec les methodes `liste()` et `detail($id)`<br>Modification de `Equipement.php` pour ajouter l'état dans la recherche.<br>Tester si la liste et le détail fonctionne                                                         |                       |                  |
+| 15:21 | 3      | Ecriture de `Pret.php` avec la methode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)` et `rendre($id)`                                                                                                                                            |                       |                  |
+| 15:40 | 3      | Ecriture de `PretController.php` avec les methodes `formulaire()`, `enregistrer()`, `retour($id)`                                                                                                                                                                    |                       |                  |
+| 15:51 | 3      | Tester si toutes les pages fonctionnent bien comme dans la séance 3                                                                                                                                                                                                  |                       |                  |
+| 18:54 | 4      | Ecrire le script de test dans `modeles.php`                                                                                                                                                                                                                          |                       |                  |
+| 19:20 | 5      | Ajouter une fonction `diffDatesEnJours` dans `helpers.php`<br>Ajouter la condition dans `valider` pour la validation du formulaire.                                                                                                                                  |                       |                  |
+| 19:30 | 5      | Vérifier les notes des `grep`                                                                                                                                                                                                                                        |                       |                  |
+| 19:35 | 6      | Ajout de la classe `Validateur.php` avec les fonctions : `erreurs`, `estVide`, `ajouterErreur`, `obligatoire`, `email` et `date`<br>Instanciation de `Validateur` dans la fonction `valider` et modification des lignes de validations et de vérification de format. |                       |                  |
 
 ### Questions posées par le TP
 
@@ -106,28 +107,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 ## 5. Journal IA
 
 Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
-
-### Échange n° 1
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-### Échange n° 2
-
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
-- **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+> Aucun usage
 
 ---
 
@@ -145,8 +125,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : 
+	- Creation un par un des fonctions de validations dans `Validateur.php`
+	- Appel de ces fonctions dans `Pret.php`
+	- Tester un par un si les fonctions fonctionnent très bien
 - **Résultat** (captures dans `journal/seance-04/captures/`) :
 - **Limites constatées** :
 
@@ -156,23 +139,30 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
 
-> 
+> Modèle : Assure la logique métier et s'occupe de faire les appels ou insertion dans la base de données
+> Vue : Assure l'interface utilisateur
+> Contrôleur : Assure l'échange des données depuis le modèle vers la vue et vice versa 
 
 **2. Deux règles de dépendance entre modèle, vue et contrôleur**
 
-> 
+> Le contrôleur est dépendant du modèle pour récupérer et gérer les données dans la base
+> La vue est dépendant du contrôleur pour recevoir les données à afficher
 
 **3. Rôle du chargeur automatique et association d'une classe à un fichier**
 
-> 
+> Le chargeur automatique permet de charger une classe qui n'a pas encore été chargé pourtant doit être utiliser.
+> Il transforme le chemin de la classe (App\..\... devient app/.../...)
 
 **4. Pourquoi tester un modèle sans passer par le navigateur ?**
 
-> 
+> Parce qu'on peut voir directement si la logique métier des fonctions déclarer fonctionnent très bien et retourne ce qu'on attend d'eux. 
 
 **5. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 
-> 
+> Pour la méthode `static`, on peut appeler la fonction statique depuis n'importe quel fichier
+> Ex : la méthode `connexion()` de `Database.php` est statique 
+> Pour la méthode d'instance, elle est surtout utilisé pour garder la logique des classes dans l'application
+> Ex : la méthode `estVide()` de `Validateur.php`
 
 **6. Deux limites de ce MVC fait maison**
 
@@ -182,8 +172,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** :  
+- **Une notion encore floue** : 
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) :
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
@@ -206,10 +196,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-04/` du dépôt public
-- [ ] Captures dans `journal/seance-04/captures/`
-- [ ] Sources placées dans `seance-04/`, commits poussés
+- [x] `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] Aucune requête SQL dans les contrôleurs et les vues, aucun HTML dans les modèles
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-04/` du dépôt public
+- [x] Captures dans `journal/seance-04/captures/`
+- [x] Sources placées dans `seance-04/`, commits poussés
 - [ ] Tag `seance-04` créé et poussé
