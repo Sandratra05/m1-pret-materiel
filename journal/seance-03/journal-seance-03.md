@@ -51,6 +51,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 23:40 | 3      | Création du gabarit `erreur.php`                                                                                                                                                                                                                                        |                                                                                    |                                                                                                                            |
 | 23:50 | 3      | Création du gabarit `formulaire.php`. Tester si ça les erreurs levées fonctionnent.<br>Tester si l'insertion fonctionne bien.                                                                                                                                           |                                                                                    |                                                                                                                            |
 | 00:00 | 3      | Suppressions des pages                                                                                                                                                                                                                                                  |                                                                                    |                                                                                                                            |
+| 09:21 | 4      | Test du routeur (9 routes testé)                                                                                                                                                                                                                                        |                                                                                    |                                                                                                                            |
 
 ### Questions posées par le TP
 
@@ -79,17 +80,17 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 3. Tests du routeur (partie 4)
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| `GET /` | | |
-| `GET /equipements/` | | |
-| `GET /equipements/3?q=x` | | |
-| `GET /equipements/999` | | |
-| `GET /equipements/abc` | | |
-| `POST /equipements` | | |
-| `GET /prets/3/retour` | | |
-| `POST /prets/3/retour` (prêt déjà rendu) | | |
-| `GET /index.php` | | |
+| Test                                     | Résultat observé                                                                    | Conforme à l'attendu ? |
+| ---------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------- |
+| `GET /`                                  | Affichage de la page d'accueil                                                      | Oui                    |
+| `GET /equipements/`                      | Affichage de la liste des équipements                                               | Oui                    |
+| `GET /equipements/3?q=x`                 | Affichage du détail de l'équipement 3                                               | Oui                    |
+| `GET /equipements/999`                   | Affichage du message " Erreur 404<br><br>L'équipement n'existe pas"                 | Oui                    |
+| `GET /equipements/abc`                   | Affichage du message " Erreur 404<br><br>Page introuvable"                          | Oui                    |
+| `POST /equipements`                      | Affichage du message " Erreur 405<br><br>Méthode non autorisée pour cette adresse." | Oui                    |
+| `GET /prets/3/retour`                    | Affichage du message " Erreur 405<br><br>Méthode non autorisée pour cette adresse." | Oui                    |
+| `POST /prets/3/retour` (prêt déjà rendu) | Affichage du message " Erreur 404<br><br>Prêt introuvable ou déjà retourné."        | Oui                    |
+| `GET /index.php`                         | Affichage du message " Erreur 404<br><br>Page introuvable."                         | Oui                    |
 
 ---
 
