@@ -46,6 +46,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 15:21 | 3      | Ecriture de `Pret.php` avec la methode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)` et `rendre($id)`                                                                                    |                       |                  |
 | 15:40 | 3      | Ecriture de `PretController.php` avec les methodes `formulaire()`, `enregistrer()`, `retour($id)`                                                                                                            |                       |                  |
 | 15:51 | 3      | Tester si toutes les pages fonctionnent bien comme dans la séance 3                                                                                                                                          |                       |                  |
+| 18:54 | 4      | Ecrire le script de test dans `modeles.php`                                                                                                                                                                  |                       |                  |
 
 ### Questions posées par le TP
 
@@ -67,7 +68,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+> Réponse : La partie où le contrôleur renvoi le formulaire avec les erreurs ne peut pas être testé parce qu'on ne peut pas voir même si on appelait la fonction `afficherFormulaire()` 
+> Les parties HTML avec des erreurs d'affichage ne peut-être testé car ce n'est pas possible avec le script actuel 
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -77,13 +79,13 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 3. Résultats de `php tests/modeles.php` et audit des dépendances (partie 5)
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| Nombre de vérifications écrites et nombre réussies | | |
-| `grep -rn "Database" app/Controllers app/Views` | | |
-| `grep -rnE "echo|<html|<div" app/Models` | | |
-| `grep -rnE "\$_GET|\$_POST" app/Models app/Views` | | |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302) | | |
+| Test                                                        | Résultat observé                               | Conforme à l'attendu ? |     |     |
+| ----------------------------------------------------------- | ---------------------------------------------- | ---------------------- | --- | --- |
+| Nombre de vérifications écrites et nombre réussies          | 10 vérifications écrites et 10 nombre réussies | Oui                    |     |     |
+| `grep -rn "Database" app/Controllers app/Views`             |                                                |                        |     |     |
+| `grep -rnE "echo                                            | <html                                          | <div" app/Models`      |     |     |
+| `grep -rnE "\$_GET                                          | \$_POST" app/Models app/Views`                 |                        |     |     |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302) |                                                |                        |     |     |
 
 ---
 
