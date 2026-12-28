@@ -29,3 +29,13 @@ function classe_etat($etat, $type): string {
     }
     return '';
 }
+
+function diffDatesEnJours(string $dateDebut, string $dateFin): int
+{
+    $debut = new DateTimeImmutable($dateDebut);
+    $fin   = new DateTimeImmutable($dateFin);
+
+    $interval = $debut->diff($fin);
+
+    return (int) $interval->format('%r%a');
+}

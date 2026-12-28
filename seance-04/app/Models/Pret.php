@@ -47,6 +47,10 @@ class Pret
             $erreurs[] = 'La date de retour ne peut pas être antérieure à la date de sortie.';
         }
 
+        if (diffDatesEnJours($dateSortie, $dateRetour) > 14) {
+            $erreurs[] = 'Un prêt ne peut pas dépasser les 14 jours';
+        }
+
         if ($idEquipement === '' || !ctype_digit((string) $idEquipement) || !Equipement::estDisponible((int) $idEquipement)) {
             $erreurs[] = 'Veuillez choisir un équipement disponible.';
         }

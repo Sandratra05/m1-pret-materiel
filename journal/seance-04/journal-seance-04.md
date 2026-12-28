@@ -47,6 +47,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 15:40 | 3      | Ecriture de `PretController.php` avec les methodes `formulaire()`, `enregistrer()`, `retour($id)`                                                                                                            |                       |                  |
 | 15:51 | 3      | Tester si toutes les pages fonctionnent bien comme dans la séance 3                                                                                                                                          |                       |                  |
 | 18:54 | 4      | Ecrire le script de test dans `modeles.php`                                                                                                                                                                  |                       |                  |
+| 19:20 | 5      | Ajouter une fonction `diffDatesEnJours` dans `helpers.php`<br>Ajouter la condition dans `valider` pour la validation du formulaire.                                                                          |                       |                  |
+|       |        |                                                                                                                                                                                                              |                       |                  |
 
 ### Questions posées par le TP
 
@@ -92,9 +94,13 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 ## 4. Expérience A de la partie 5 : modifier une règle de gestion
 
 - **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :
+	- J'ai ajouté une fonction qui calcule la différence de jours entre deux date (j'ai mis cette fonction dans `helpers.php`.
+	- J'ai ajouté une condition dans la fonction `valider()`
+	- Fichiers modifiés : `Pret.php` et `helpers.php`
 - **Même modification dans la séance 2 : fichiers concernés** :
+	- j'aurai ajouté la même fonction et même condition mais cette fois-ci tous dans `formulaire.php`
 - **Conclusion sur la séparation des responsabilités** :
-
+> Le fait de séparer les responsabilités permet de mieux gérer la règle de gestion, si plus tard il y aura des changements, on peut facilement l'ajouter.
 ---
 
 ## 5. Journal IA
