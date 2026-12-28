@@ -32,20 +32,23 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                                                                                                   | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 10:57 | 1      | Completer les trous de `Database.php` et `Equipement.php`                                                                           |                       |                  |
+| 11:02 | 1      | Ecrire les méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)` et `decompte()` dans `Equipement.php` |                       |                  |
+|       | 3      |                                                                                                                                     |                       |                  |
+|       | 4      |                                                                                                                                     |                       |                  |
+|       | 5      |                                                                                                                                     |                       |                  |
+|       | 6      |                                                                                                                                     |                       |                  |
+|       |        |                                                                                                                                     |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-> Réponse :
+> Réponse : `static` devant une méthode signifie qu'on peut appeler la méthode sans instancier la classe.
+> La connexion est conservée dans une propriété statique pour garder une seule connexion pendant l’exécution du script 
+> `self::` désigne la classe elle-même mais `$this->` désigne l'instance courant (pour accéder aux propriétés ou au méthodes d'une instance)  
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
