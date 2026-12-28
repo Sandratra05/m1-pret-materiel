@@ -37,6 +37,10 @@ $chemin = chemin_courant();
             </div>
         </nav>
         <main>
+            <?php if (isset($_SESSION['message'])) { ?>
+                <div class="alert alert-success"><?= e($_SESSION['message']) ?></div>
+                <?php unset($_SESSION['message']); ?>
+            <?php } ?>
             <?= $contenu ?>
         </main>
         <footer>

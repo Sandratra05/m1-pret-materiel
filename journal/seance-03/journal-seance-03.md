@@ -53,6 +53,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 00:00 | 3      | Suppressions des pages                                                                                                                                                                                                                                                  |                                                                                    |                                                                                                                            |
 | 09:21 | 4      | Test du routeur (9 routes testé)                                                                                                                                                                                                                                        |                                                                                    |                                                                                                                            |
 | 09:35 | 5      | Faire l'expérience d'exposition de la base de données au navigateur                                                                                                                                                                                                     |                                                                                    |                                                                                                                            |
+| 09:50 | 6      | Utilisation de `session_start()` pour garder les sessions.<br>Ajouter le message dans un `$_SESSION['message']`<br>Afficher `$_SESSION['message']` s'il existe dans `layout.php`                                                                                        |                                                                                    |                                                                                                                            |
 
 ### Questions posées par le TP
 
@@ -145,10 +146,13 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : 
+	- Mettre `session_start()` au début de l'`index.php`
+	- Mettre les messages après un prêt enregistrer ou un retour dans `$_SESSION['message']`
+	- Si un `$_SESSION['message']` existe alors on affiche le message
 - **Résultat** (captures dans `journal/seance-03/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : 
 
 ---
 

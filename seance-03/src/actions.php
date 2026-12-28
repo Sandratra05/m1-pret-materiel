@@ -148,6 +148,7 @@ function action_enregistrer(): void {
 
             $pdo->commit();
 
+            $_SESSION['message'] = 'Prêt enregistré';
             rediriger("/equipements/". $valeurs['equipement']);
 
         } catch (Throwable $e) {
@@ -176,5 +177,6 @@ function action_retour(int $id): void {
     $stmt = $pdo->prepare("UPDATE equipements SET etat = 'Disponible' WHERE id = :id");
     $stmt->execute(['id' => $pret['equipement_id']]);
 
+    $_SESSION['message'] = 'Retour enregistré';
     rediriger('/equipements/' . $pret['equipement_id']);
 }
