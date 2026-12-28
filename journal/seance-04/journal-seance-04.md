@@ -43,6 +43,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 14:30 | 3      | Ecriture de `Router.php`                                                                                                                                                                                     |                       |                  |
 | 14:40 | 3      | Ecriture de `AccueilController.php` avec la methode `index()`<br>Tester si ca fonctionne                                                                                                                     |                       |                  |
 | 14:58 | 3      | Ecriture de `EquipementController.php` avec les methodes `liste()` et `detail($id)`<br>Modification de `Equipement.php` pour ajouter l'état dans la recherche.<br>Tester si la liste et le détail fonctionne |                       |                  |
+| 15:21 | 3      | Ecriture de `Pret.php` avec la methode `deEquipement($id)`, `valider($valeurs)`, `enregistrer($valeurs)` et `rendre($id)`                                                                                    |                       |                  |
 |       |        |                                                                                                                                                                                                              |                       |                  |
 
 ### Questions posées par le TP

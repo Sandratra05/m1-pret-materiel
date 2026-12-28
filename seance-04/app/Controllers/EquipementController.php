@@ -3,6 +3,7 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Models\Equipement;
+use App\Models\Pret;
 
 class EquipementController extends Controller
 {
@@ -23,7 +24,10 @@ class EquipementController extends Controller
     public function detail(int $id): void 
     {
         $equipement = Equipement::trouver($id);
-        $historique = Equipement::historiques($id);
+        if (!$equipement) {
+            $this->erreur(404, "L'équipement n'existe pas.");
+        }
+        $historique = Pret::deEquipement($id);
 
         $this->vue('detail', [
             'equipement' => $equipement,
