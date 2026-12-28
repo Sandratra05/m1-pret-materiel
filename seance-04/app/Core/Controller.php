@@ -32,7 +32,7 @@ class Controller
         exit;
     }   
 
-    protected function erreur(int $code, string $message): void
+    public function erreur(int $code, string $message): void
     {
         http_response_code($code);
         $this->vue('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);

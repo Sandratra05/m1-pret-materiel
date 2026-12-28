@@ -40,7 +40,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 13:50 | 2      | Ecrire `essai.php` qui va appeler `Equipement::tous()`<br>Tester si cela fonctionne avec `php init.php` et ensuite `php essai.php`<br>Suppresions de essai.php |                       |                  |
 | 14:01 | 3      | Ecriture de `Request.php` avec les methodes `methode()`, `chemin()`, `get($cle)` et `post($cle)`                                                               |                       |                  |
 | 14:17 | 3      | Ecriture de `Controller.php` avec les methodes `vue()`, `rediriger()` et `erreur()`.                                                                           |                       |                  |
-|       |        |                                                                                                                                                                |                       |                  |
+| 14:30 | 3      | Ecriture de `Router.php`                                                                                                                                       |                       |                  |
 
 ### Questions posées par le TP
 
