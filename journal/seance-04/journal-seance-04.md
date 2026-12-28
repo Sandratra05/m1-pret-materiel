@@ -172,25 +172,25 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** : Séparation des 3 couches 
 - **Une notion encore floue** : 
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : 
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5)** :
-  1.
-  2.
-  3.
+  1. La fonction `vue()` 
+  2. La classe `Router.php`
+  3. `autoload.php`
 - **Question à poser en début de séance 5** :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                | 1   | 2   | 3   | 4   |
+| --------------------------------------------------------- | --- | --- | --- | --- |
+| Écrire une classe PHP (méthodes, propriétés, `static`)    | ☐   | ☐   | ☒   | ☐   |
+| Utiliser les espaces de noms et le chargement automatique | ☐   | ☒   | ☐   | ☐   |
+| Séparer modèle, vue et contrôleur                         | ☐   | ☐   | ☐   | ☒   |
+| Écrire un test automatisé simple                          | ☐   | ☒   | ☐   | ☐   |
+| Expliquer une règle de dépendance entre couches           | ☐   | ☒   | ☐   | ☐   |
 
 ---
 
@@ -202,4 +202,4 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 - [x] Journal placé dans `journal/seance-04/` du dépôt public
 - [x] Captures dans `journal/seance-04/captures/`
 - [x] Sources placées dans `seance-04/`, commits poussés
-- [ ] Tag `seance-04` créé et poussé
+- [x] Tag `seance-04` créé et poussé
