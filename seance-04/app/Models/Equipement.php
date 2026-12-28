@@ -12,11 +12,11 @@ class Equipement
         return $stmt->fetch();
     }
 
-    public static function tous(string $recherche = '') : array {
-        $sql = "SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference";
+    public static function tous(string $recherche = '', string $etat) : array {
+        $sql = "SELECT * FROM equipements WHERE designation LIKE :recherche AND etat LIKE :etat ORDER BY reference";
 
         $stmt = Database::connexion()->prepare($sql);
-        $stmt->execute(['recherche' => '%' . $recherche . '%']);
+        $stmt->execute(['recherche' => '%' . $recherche . '%', 'etat' => '%' . $etat . '%']);
         $equipements = $stmt->fetchAll(\PDO::FETCH_ASSOC);
 
         return $equipements;
@@ -57,5 +57,14 @@ class Equipement
         }
 
         return $decompte;
+    }
+
+    public static function historiques($id): array {
+        $stmt = Database::connexion()->prepare("SELECT * FROM prets pr WHERE equipement_id = :id Order by date_sortie DESC");
+        $stmt->execute(['id' => $id]);
+
+        $historique = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+        return $historique;
     }
 }

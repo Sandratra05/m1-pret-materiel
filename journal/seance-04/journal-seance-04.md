@@ -32,17 +32,18 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                                              | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 10:57 | 1      | Completer les trous de `Database.php` et `Equipement.php`                                                                                                      |                       |                  |
-| 11:02 | 1      | Ecrire les méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)` et `decompte()` dans `Equipement.php`                            |                       |                  |
-| 13:41 | 2      | Regarder les documentations sur `spl_autoload_register`<br>Compléter les trous de `autoload.php` et `public/index.php`                                         |                       |                  |
-| 13:50 | 2      | Ecrire `essai.php` qui va appeler `Equipement::tous()`<br>Tester si cela fonctionne avec `php init.php` et ensuite `php essai.php`<br>Suppresions de essai.php |                       |                  |
-| 14:01 | 3      | Ecriture de `Request.php` avec les methodes `methode()`, `chemin()`, `get($cle)` et `post($cle)`                                                               |                       |                  |
-| 14:17 | 3      | Ecriture de `Controller.php` avec les methodes `vue()`, `rediriger()` et `erreur()`.                                                                           |                       |                  |
-| 14:30 | 3      | Ecriture de `Router.php`                                                                                                                                       |                       |                  |
-| 14:40 | 3      | Ecriture de `AccueilController.php` avec la methode `index()`<br>Tester si ca fonctionne                                                                       |                       |                  |
-|       |        |                                                                                                                                                                |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                            | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- | ---------------- |
+| 10:57 | 1      | Completer les trous de `Database.php` et `Equipement.php`                                                                                                                                                    |                       |                  |
+| 11:02 | 1      | Ecrire les méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)` et `decompte()` dans `Equipement.php`                                                                          |                       |                  |
+| 13:41 | 2      | Regarder les documentations sur `spl_autoload_register`<br>Compléter les trous de `autoload.php` et `public/index.php`                                                                                       |                       |                  |
+| 13:50 | 2      | Ecrire `essai.php` qui va appeler `Equipement::tous()`<br>Tester si cela fonctionne avec `php init.php` et ensuite `php essai.php`<br>Suppresions de essai.php                                               |                       |                  |
+| 14:01 | 3      | Ecriture de `Request.php` avec les methodes `methode()`, `chemin()`, `get($cle)` et `post($cle)`                                                                                                             |                       |                  |
+| 14:17 | 3      | Ecriture de `Controller.php` avec les methodes `vue()`, `rediriger()` et `erreur()`.                                                                                                                         |                       |                  |
+| 14:30 | 3      | Ecriture de `Router.php`                                                                                                                                                                                     |                       |                  |
+| 14:40 | 3      | Ecriture de `AccueilController.php` avec la methode `index()`<br>Tester si ca fonctionne                                                                                                                     |                       |                  |
+| 14:58 | 3      | Ecriture de `EquipementController.php` avec les methodes `liste()` et `detail($id)`<br>Modification de `Equipement.php` pour ajouter l'état dans la recherche.<br>Tester si la liste et le détail fonctionne |                       |                  |
+|       |        |                                                                                                                                                                                                              |                       |                  |
 
 ### Questions posées par le TP
 

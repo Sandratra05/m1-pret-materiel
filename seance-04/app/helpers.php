@@ -14,3 +14,18 @@ function chemin_courant(): string
     $chemin = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/';
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
+
+function classe_etat($etat, $type): string {
+    if ($etat === "Disponible") {
+        return $type === "table" ? "table-success" : "green";
+    }
+
+    if ($etat === "Prêté") {
+        return $type === "table" ? "table-warning" : "orange";
+    }
+    
+    if ($etat === "En panne") {
+        return $type === "table" ? "table-danger" : "red";
+    }
+    return '';
+}
