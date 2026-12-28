@@ -5,10 +5,10 @@
 | **Numéro ETU**                | ETU003126                                       |
 | **Nom et prénom**             | RABENANAHARY Sandratra                          |
 | **Date**                      | 27/12/2026                                      |
-| **Durée réelle**              |                                                 |
+| **Durée réelle**              | 7h                                              |
 | **Dépôt public**              | https://github.com/Sandratra05/m1-pret-materiel |
 | **Chemin de ce journal**      | `journal/seance-03/journal-seance-03.md`        |
-| **Dernier commit**            |                                                 |
+| **Dernier commit**            | Séance 3 : Tag créé et poussé                   |
 | **Système et version de PHP** | Linux (Ubuntu 26.04) et PHP 8.5.4               |
 
 ---
@@ -160,60 +160,63 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
-> 
+> Le point d'entrée unique c'est le fait d'exposer un seul fichier au navigateur, et c'est ce fichier qui va rediriger les requêtes. Dans la seance 2, tous les fichiers sont envoyés au navigateurs, mais maintenant, seul `index.php` est envoyé au navigateur.
 
 **2. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
 
-> 
+> Car le fichier qui va être exposé est `index.php`, et il est dans le dossier `public`
 
 **3. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
-> 
+> `$_SERVER['REQUEST_URI']` contient l'url complet écrit dans le navigateur. On isole le chemin on utilisant `parse_url`
 
 **4. Quelle différence entre une erreur 404 et une erreur 405 ?**
 
-> 
+> Erreur 404 : la page ou la ressource demandé n'existe pas
+> Erreur 405 : on ne peut pas effectuer la requête parce que la methode ne correspond pas au methode demandée 
 
 **5. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
 
-> 
+> `ob_start()` permet de capturer le HTML et le mets en mémoire
+> `ob_get_clean()` récupère le HTML en mémoire et ferme la mémoire. 
 
 **6. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
 
-> 
+> Il y a des requêtes qui reviennent souvent et peuvent-être simplifiée.
+> `src/` contient les connexion bases, le config, les actions, les routes, le router... des choses qu'on peut bien séparer pour que ça soit scalable.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** : Le point d'entrée unique
+- **Une notion encore floue** : `ob_start` et `ob_get_clean`
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 25%
 - **Trois limites de mon code actuel (pour la séance 4)** :
-  1.
-  2.
-  3.
+  1. Les requêtes dans actions sont presque redondants. 
+  2. Accès base, routes, router,... tous dans `src/`
+  3. Les fichiers dans `templates` n'est pas catégorisé 
 - **Question à poser en début de séance 4** :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                            | 1   | 2   | 3   | 4   |
+| ----------------------------------------------------- | --- | --- | --- | --- |
+| Lire une requête HTTP (méthode, chemin)               | ☐   | ☐   | ☒   | ☐   |
+| Écrire une expression régulière simple                | ☐   | ☐   | ☒   | ☐   |
+| Organiser du code en plusieurs fichiers               | ☐   | ☐   | ☐   | ☒   |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐   | ☒   | ☐   | ☐   |
+| Notions de sécurité d'un serveur web                  | ☐   | ☐   | ☒   | ☐   |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
-- [ ] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-03/` du dépôt public
-- [ ] Captures dans `journal/seance-03/captures/`
-- [ ] Sources placées dans `seance-03/`, commits poussés
+- [x] `php init.php` recrée la base et `php -S localhost:8000 -t public` démarre l'application
+- [x] Aucun fichier PHP hors de `public/index.php` n'est accessible directement
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-03/` du dépôt public
+- [x] Captures dans `journal/seance-03/captures/`
+- [x] Sources placées dans `seance-03/`, commits poussés
 - [ ] Tag `seance-03` créé et poussé
