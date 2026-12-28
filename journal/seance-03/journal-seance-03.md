@@ -52,6 +52,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 23:50 | 3      | Création du gabarit `formulaire.php`. Tester si ça les erreurs levées fonctionnent.<br>Tester si l'insertion fonctionne bien.                                                                                                                                           |                                                                                    |                                                                                                                            |
 | 00:00 | 3      | Suppressions des pages                                                                                                                                                                                                                                                  |                                                                                    |                                                                                                                            |
 | 09:21 | 4      | Test du routeur (9 routes testé)                                                                                                                                                                                                                                        |                                                                                    |                                                                                                                            |
+| 09:35 | 5      | Faire l'expérience d'exposition de la base de données au navigateur                                                                                                                                                                                                     |                                                                                    |                                                                                                                            |
 
 ### Questions posées par le TP
 
@@ -74,7 +75,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+> Réponse : Il ne faut surtout pas envoyer la base de données, les mots de passe et les fichiers de configurations au navigateur. Il faut garder ces fichiers dans les sources.
 
 ---
 
@@ -96,10 +97,10 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 ## 4. Expérience de la partie 5 : exposer la base
 
-- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :
-- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :
-- **Explication du risque** :
-- **Règle d'architecture retenue** :
+- **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** : j'ai testé `http://localhost:8000/pret.sqlite` et le navigateur a téléchargé un fichier pret.sqlite
+- **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** : Code 404 : les pages sont introuvables.
+- **Explication du risque** : si on expose la base de données dans `public/`, n'importe qui pourrait la télécharger 
+- **Règle d'architecture retenue** : Il ne faut surtout pas envoyer la base de données, les mots de passe et les fichiers de configurations au navigateur. 
 
 ---
 
