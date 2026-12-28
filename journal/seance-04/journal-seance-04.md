@@ -32,15 +32,15 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                   | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 10:57 | 1      | Completer les trous de `Database.php` et `Equipement.php`                                                                           |                       |                  |
-| 11:02 | 1      | Ecrire les méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)` et `decompte()` dans `Equipement.php` |                       |                  |
-|       | 3      |                                                                                                                                     |                       |                  |
-|       | 4      |                                                                                                                                     |                       |                  |
-|       | 5      |                                                                                                                                     |                       |                  |
-|       | 6      |                                                                                                                                     |                       |                  |
-|       |        |                                                                                                                                     |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                              | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 10:57 | 1      | Completer les trous de `Database.php` et `Equipement.php`                                                                                                      |                       |                  |
+| 11:02 | 1      | Ecrire les méthodes `tous(string $recherche = '')`, `disponibles()`, `estDisponible(int $id)` et `decompte()` dans `Equipement.php`                            |                       |                  |
+| 13:41 | 2      | Regarder les documentations sur `spl_autoload_register`<br>Compléter les trous de `autoload.php` et `public/index.php`                                         |                       |                  |
+| 13:50 | 2      | Ecrire `essai.php` qui va appeler `Equipement::tous()`<br>Tester si cela fonctionne avec `php init.php` et ensuite `php essai.php`<br>Suppresions de essai.php |                       |                  |
+|       | 5      |                                                                                                                                                                |                       |                  |
+|       | 6      |                                                                                                                                                                |                       |                  |
+|       |        |                                                                                                                                                                |                       |                  |
 
 ### Questions posées par le TP
 
@@ -52,7 +52,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+> Réponse : PHP appelle la fonction du chargeur lorsqu'une classe n'a pas encore été chargéé.
+> Si le nom du fichier ne correspond pas au nom de la classe, alors PHP lève une exception pour dire que la classe n'existe pas
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
@@ -120,9 +121,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
-| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
+| Message d'erreur exact                                                                                                                                                                                                                                                                                       | Cause trouvée                                                    | Correction                                                                | Comment l'éviter                        |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------- |
+| PHP Fatal error:  Uncaught Error: Class "App\Core\Database" not found in /home/zark/Bureau/ITU/Master-1/S7/Remise-a-niveau/m1-pret-materiel/seance-04/init.php:9<br>Stack trace:<br>#0 {main}<br>  thrown in /home/zark/Bureau/ITU/Master-1/S7/Remise-a-niveau/m1-pret-materiel/seance-04/init.php on line 9 | J'ai oublié de décalrer l'`autoloader.php` qui charge le fichire | J'ai ajouté `require_once __DIR__ . '/app/autoload.php';` dans `init.php` | Il ne faut pas oublier l'`autoload.php` |
 
 ---
 

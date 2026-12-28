@@ -13,10 +13,10 @@ class Equipement
     }
 
     public static function tous(string $recherche = '') : array {
-        $sql = "SELECT * FROM equipements WHERE designation LIKE :recherche AND etat LIKE :etat ORDER BY reference";
+        $sql = "SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference";
 
         $stmt = Database::connexion()->prepare($sql);
-        $stmt->execute(['q' => '%' . $recherche . '%']);
+        $stmt->execute(['recherche' => '%' . $recherche . '%']);
         $equipements = $stmt->fetchAll(\PDO::FETCH_ASSOC);
 
         return $equipements;
