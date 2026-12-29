@@ -38,9 +38,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
 | 09:54 | 1      | Regarder la documentation de Flight PHP.<br>Completer les trous dans `composer.json`.<br>Regénération du chargeur avec `composer dump-autoload` |                       |                  |
 | 09:58 | 1      | Suppression de `app/autoload.php` et remplacement des `require`<br>Lancer `php tests/modeles.php`                                               |                       |                  |
-|       | 3      |                                                                                                                                                 |                       |                  |
-|       | 4      |                                                                                                                                                 |                       |                  |
-|       | 5      |                                                                                                                                                 |                       |                  |
+| 10:14 | 2      | Compléter les trous en regardant la documentation de Flight PHP                                                                                 |                       |                  |
+| 10:20 | 2      | Transformation des contrôleurs en une classe sans héritage                                                                                      |                       |                  |
+| 10:35 | 2      | Suppression des fichiers `Router.php`, `Request.php` et  `Controller`<br>Tester les endpoints du TP                                             |                       |                  |
 |       | 6      |                                                                                                                                                 |                       |                  |
 
 ### Questions posées par le TP
@@ -53,7 +53,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+> Réponse : C'est Flight qui crée l'objet contrôleur.
+> Il y a une erreur interne du serveur (erreur 500)
+> `500 Internal Server Error` - C'est parce que Flight transmet les paramètres de route en string. 
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 

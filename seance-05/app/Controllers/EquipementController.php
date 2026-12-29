@@ -5,31 +5,31 @@ use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class EquipementController extends Controller
+class EquipementController
 {
     public function liste(): void
     {
-        $recherche = $this->request->get('q');
-        $etat = $this->request->get('etat');
+        $recherche = trim((string) (\Flight::request()->query->q ?? ''));
+        $etat = trim((string)(\Flight::request()->query->etat ?? ''));
 
         $equipements = Equipement::tous($recherche, $etat);
 
-        $this->vue('liste', [
+        Controller::vue('liste', [
             'equipements' => $equipements,
             'q' => $recherche,
             'etat' => $etat
         ], 'Équipements');
     }
 
-    public function detail(int $id): void 
+    public function detail(string $id): void 
     {
-        $equipement = Equipement::trouver($id);
+        $equipement = Equipement::trouver((int)$id);
         if (!$equipement) {
-            $this->erreur(404, "L'équipement n'existe pas.");
+            Controller::erreur(404, "L'équipement n'existe pas.");
         }
         $historique = Pret::deEquipement($id);
 
-        $this->vue('detail', [
+        Controller::vue('detail', [
             'equipement' => $equipement,
             'historique' => $historique
         ], 'Détail');

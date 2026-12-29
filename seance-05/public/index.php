@@ -1,11 +1,12 @@
 <?php
-session_start();
-require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../vendor/autoload.php';
+require __DIR__ . '/../config/config.php';
 require __DIR__ . '/../app/helpers.php';
 
-use App\Core\Request;
-use App\Core\Router;
+Flight::set('flight.views.path', __DIR__ . '/../app/Views');
+Flight::set('flight.debug', true);
+Flight::set('flight.log_errors', true);
 
-$routeur = new Router(require __DIR__ . '/../config/routes.php');
-$routeur->repartir(new Request());
+require __DIR__ . '/../config/routes.php';
+
+Flight::start();

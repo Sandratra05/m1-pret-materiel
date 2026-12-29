@@ -4,8 +4,6 @@ namespace App\Models;
 use App\Core\Database;
 use App\Core\Validateur;
 
-require __DIR__ . '/../helpers.php';
-
 class Pret
 {
     public static function deEquipement(int $id): array

@@ -10,7 +10,7 @@ class Controller
         $this->request = $request;
     }
 
-    protected function vue(string $nom, array $donnees = [], string $titre = ''): void {
+    public static function vue(string $nom, array $donnees = [], string $titre = ''): void {
         $fichier = __DIR__ . '/../Views/' . $nom . '.php';
 
         if (!is_file($fichier)) {
