@@ -44,6 +44,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 19:48 | 3      | Rajouter les autres routes dans `routes.php`<br>Ajouter les fonctions d'aide `afficher()`, `erreur()` et `redirect()`<br>Modification de `AccueilController` en enlevant l'extends et utiliser la fonction `afficher`<br>Tester si ça marche |                       |                  |
 | 19:55 | 3      | Modifier `EquipementController` en modifiant les `vue()` par `afficher`<br>Tester si `/equipements` et `/equipements/1` fonctionne                                                                                                           |                       |                  |
 | 20:10 | 3      | Modifier `PretController` en modifiant `vue()` par `afficher` et utiliser les `Flight::request()` pour accéder aux données.<br>Tester si l'enregistrement et le retour fonctionnent                                                          |                       |                  |
+|       | 6      |                                                                                                                                                                                                                                              |                       |                  |
 
 ### Questions posées par le TP
 
@@ -71,16 +72,16 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 3. Vérifications des routes avec Flight
 
-| Test | Résultat observé | Conforme à l'attendu ? |
-|---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| Test                                                                 | Résultat observé                                                                    | Conforme à l'attendu ? |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------- |
+| `GET /`                                                              | Affichage de la page d'accueil                                                      | Oui                    |
+| `GET /equipements/2`                                                 | Affichage de l'equipement Ordinateur portable                                       | Oui                    |
+| `GET /equipements/abc`                                               | Affichage de <br>"Erreur 404<br><br>Page introuvable"                               | Oui                    |
+| `GET /equipements/999`                                               | Affichage de<br>"Erreur 404<br><br>L'équipement n'existe pas."                      | Oui                    |
+| `POST /prets/nouveau` avec des données invalides                     | Affichage des erreurs en dessous du titre                                           | Oui                    |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | Affichage de la page detail de l'equipement avec un message  "Pret enregistre"      | Oui                    |
+| `GET /prets/3/retour` (route déclarée en POST seulement)             | Affichage du message " Erreur 405<br><br>Méthode non autorisée pour cette adresse." | Oui                    |
+| `php tests/modeles.php`                                              | Toutes les tests est OK                                                             | Oui                    |
 
 ---
 

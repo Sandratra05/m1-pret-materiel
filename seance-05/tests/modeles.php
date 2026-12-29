@@ -33,6 +33,7 @@ try {
 
     require __DIR__ . '/../config/config.php';
     require __DIR__ . '/../vendor/autoload.php';
+    require_once __DIR__ . '/../app/helpers.php';
 
     $pdo = new PDO('sqlite:' . DB_FILE);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
