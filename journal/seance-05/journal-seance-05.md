@@ -1,15 +1,15 @@
 # Journal de la séance 5 : Flight PHP
 
-|                                           |                                          |
-| ----------------------------------------- | ---------------------------------------- |
-| **Numéro ETU**                            | ETU003126                                |
-| **Nom et prénom**                         | RABENANAHARY Sandratra                   |
-| **Date**                                  | 29/12/2026                               |
-| **Durée réelle**                          |                                          |
-| **Dépôt public**                          |                                          |
-| **Chemin de ce journal**                  | `journal/seance-05/journal-seance-05.md` |
-| **Dernier commit**                        |                                          |
-| **Système et version de Composer et PHP** |                                          |
+|                                           |                                                     |
+| ----------------------------------------- | --------------------------------------------------- |
+| **Numéro ETU**                            | ETU003126                                           |
+| **Nom et prénom**                         | RABENANAHARY Sandratra                              |
+| **Date**                                  | 29/12/2026                                          |
+| **Durée réelle**                          |                                                     |
+| **Dépôt public**                          | https://github.com/Sandratra05/m1-pret-materiel     |
+| **Chemin de ce journal**                  | `journal/seance-05/journal-seance-05.md`            |
+| **Dernier commit**                        |                                                     |
+| **Système et version de Composer et PHP** | Linux (Ubuntu 26.04) et Composer 2.9.5 et PHP 8.5.4 |
 
 ---
 
@@ -17,34 +17,39 @@
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                         | 1   | 2   | 3   | 4   |
+| ------------------------------------------------------------------ | --- | --- | --- | --- |
+| Utiliser Composer (`require`, `install`, `dump-autoload`)          | ☐   | ☒   | ☐   | ☐   |
+| Déclarer des routes avec contraintes                               | ☐   | ☒   | ☐   | ☐   |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐   | ☒   | ☐   | ☐   |
+| Lire le code source d'une bibliothèque                             | ☒   | ☐   | ☐   | ☐   |
+| Comparer code maison et framework                                  | ☐   | ☒   | ☐   | ☐   |
 
 Rappelez les trois éléments de code écrits à la main que vous aviez notés à la fin de la séance 4.
+1. La fonction `vue()` 
+2. La classe `Router.php`
+3. `autoload.php`
 
 ---
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| Heure | Partie | Actions réalisées                                                                                                                               | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 09:54 | 1      | Regarder la documentation de Flight PHP.<br>Completer les trous dans `composer.json`.<br>Regénération du chargeur avec `composer dump-autoload` |                       |                  |
+| 09:58 | 1      | Suppression de `app/autoload.php` et remplacement des `require`<br>Lancer `php tests/modeles.php`                                               |                       |                  |
+|       | 3      |                                                                                                                                                 |                       |                  |
+|       | 4      |                                                                                                                                                 |                       |                  |
+|       | 5      |                                                                                                                                                 |                       |                  |
+|       | 6      |                                                                                                                                                 |                       |                  |
 
 ### Questions posées par le TP
 
 **Partie 1 : que contient `composer.lock` et pourquoi le versionne-t-on ? Quelle différence entre `composer install` et `composer update` ?**
 
-> Réponse :
+> Réponse : `composer.lock` contient les dépendances du projet Flight. On le versionne pour pouvoir mettre à jour les dépendances en local et sur GitHub
+> `composer install` installe les dépendances et les mets dans `vendor/`
+> `composer update` installe les dernières versions des dépendances et mettre à jour `composer.lock`
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
