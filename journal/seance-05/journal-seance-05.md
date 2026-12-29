@@ -44,7 +44,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 19:48 | 3      | Rajouter les autres routes dans `routes.php`<br>Ajouter les fonctions d'aide `afficher()`, `erreur()` et `redirect()`<br>Modification de `AccueilController` en enlevant l'extends et utiliser la fonction `afficher`<br>Tester si ça marche |                       |                  |
 | 19:55 | 3      | Modifier `EquipementController` en modifiant les `vue()` par `afficher`<br>Tester si `/equipements` et `/equipements/1` fonctionne                                                                                                           |                       |                  |
 | 20:10 | 3      | Modifier `PretController` en modifiant `vue()` par `afficher` et utiliser les `Flight::request()` pour accéder aux données.<br>Tester si l'enregistrement et le retour fonctionnent                                                          |                       |                  |
-|       | 6      |                                                                                                                                                                                                                                              |                       |                  |
+| 20:27 | 4      | Ecriture du tableau de comparaison                                                                                                                                                                                                           |                       |                  |
 
 ### Questions posées par le TP
 
@@ -62,13 +62,25 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+> Réponse : Flight prend déjà en charge plusieurs partie du projet et donc moins de ligne de code. Même si le framework a déjà `Flight::route` je dois toujours écrire les codes.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
 > Réponse :
 
 ---
+
+| Fonction                           | Séance 4 (code écrit par vous)                               | Séance 5 (Flight)                                                          | Lignes de code supprimées (estimation) |
+| ---------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------- | -------------------------------------- |
+| Lecture de la méthode et du chemin | `methode()` et `chemin()` dans `Request.php`                 | `Flight::route`                                                            | environ 9                              |
+| Correspondance des routes          | `preg_match` dans `Router.php`                               | `Flight::route`                                                            | environ 15                             |
+| Paramètres d'URL                   | regex dans `routes.php`                                      | `@id` dans `routes.php`                                                    | environ 1                              |
+| Lecture de GET et POST             | `Request::get()` et `Request::post()`                        | `Flight::request()->query` pour GET et `Flight::request()->data` pour POST | envrion 10                             |
+| Rendu des vues                     | Utilisation de `extract()`, `ob_start()` et `ob_get_clean()` | `Flight::render()` dans le helper `afficher()` de `helpers.php`            | environ 12                             |
+| Réponses 404 et 405                | utilisation de `erreur`                                      | `Flight::map('notFound',`                                                  | envrion 9                              |
+| Redirection                        | `header('Location: ...')`                                    | `Flight::redirect()`                                                       | environ 2                              |
+| Chargement des classes             | `autoload.php`                                               | `vendor/autoload.php `                                                     | environ 8                              |
+|                                    |                                                              |                                                                            |                                        |
 
 ## 3. Vérifications des routes avec Flight
 
