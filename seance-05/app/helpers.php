@@ -39,3 +39,21 @@ function diffDatesEnJours(string $dateDebut, string $dateFin): int
 
     return (int) $interval->format('%r%a');
 }
+
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', ['titre' => $titre]);
+}
+
+function rediriger(string $chemin): void
+{
+    Flight::redirect(url($chemin));
+    exit;
+}
+
+function erreur(int $code, string $message): void
+{
+    Flight::response()->status($code);
+    afficher('erreur', ['code' => $code, 'message' => $message], 'Erreur ' . $code);
+}

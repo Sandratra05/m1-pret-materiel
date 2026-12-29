@@ -14,7 +14,7 @@ class EquipementController
 
         $equipements = Equipement::tous($recherche, $etat);
 
-        Controller::vue('liste', [
+        afficher('liste', [
             'equipements' => $equipements,
             'q' => $recherche,
             'etat' => $etat
@@ -25,11 +25,11 @@ class EquipementController
     {
         $equipement = Equipement::trouver((int)$id);
         if (!$equipement) {
-            Controller::erreur(404, "L'équipement n'existe pas.");
+            erreur(404, "L'équipement n'existe pas.");
         }
         $historique = Pret::deEquipement($id);
 
-        Controller::vue('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
             'historique' => $historique
         ], 'Détail');

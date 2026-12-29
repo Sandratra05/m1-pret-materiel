@@ -34,14 +34,16 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                               | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 09:54 | 1      | Regarder la documentation de Flight PHP.<br>Completer les trous dans `composer.json`.<br>Regénération du chargeur avec `composer dump-autoload` |                       |                  |
-| 09:58 | 1      | Suppression de `app/autoload.php` et remplacement des `require`<br>Lancer `php tests/modeles.php`                                               |                       |                  |
-| 10:14 | 2      | Compléter les trous en regardant la documentation de Flight PHP                                                                                 |                       |                  |
-| 10:20 | 2      | Transformation des contrôleurs en une classe sans héritage                                                                                      |                       |                  |
-| 10:35 | 2      | Suppression des fichiers `Router.php`, `Request.php` et  `Controller`<br>Tester les endpoints du TP                                             |                       |                  |
-|       | 6      |                                                                                                                                                 |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                            | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 09:54 | 1      | Regarder la documentation de Flight PHP.<br>Completer les trous dans `composer.json`.<br>Regénération du chargeur avec `composer dump-autoload`                                                                                              |                       |                  |
+| 09:58 | 1      | Suppression de `app/autoload.php` et remplacement des `require`<br>Lancer `php tests/modeles.php`                                                                                                                                            |                       |                  |
+| 10:14 | 2      | Compléter les trous en regardant la documentation de Flight PHP                                                                                                                                                                              |                       |                  |
+| 10:20 | 2      | Transformation des contrôleurs en une classe sans héritage                                                                                                                                                                                   |                       |                  |
+| 10:35 | 2      | Suppression des fichiers `Router.php`, `Request.php` et  `Controller`<br>Tester les endpoints du TP                                                                                                                                          |                       |                  |
+| 19:48 | 3      | Rajouter les autres routes dans `routes.php`<br>Ajouter les fonctions d'aide `afficher()`, `erreur()` et `redirect()`<br>Modification de `AccueilController` en enlevant l'extends et utiliser la fonction `afficher`<br>Tester si ça marche |                       |                  |
+| 19:55 | 3      | Modifier `EquipementController` en modifiant les `vue()` par `afficher`<br>Tester si `/equipements` et `/equipements/1` fonctionne                                                                                                           |                       |                  |
+| 20:10 | 3      | Modifier `PretController` en modifiant `vue()` par `afficher` et utiliser les `Flight::request()` pour accéder aux données.<br>Tester si l'enregistrement et le retour fonctionnent                                                          |                       |                  |
 
 ### Questions posées par le TP
 

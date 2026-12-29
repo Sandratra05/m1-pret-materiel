@@ -6,6 +6,7 @@ require __DIR__ . '/../app/helpers.php';
 Flight::set('flight.views.path', __DIR__ . '/../app/Views');
 Flight::set('flight.debug', true);
 Flight::set('flight.log_errors', true);
+Flight::map('notFound', function (): void {erreur(404, 'Page introuvable');});
 
 require __DIR__ . '/../config/routes.php';
 

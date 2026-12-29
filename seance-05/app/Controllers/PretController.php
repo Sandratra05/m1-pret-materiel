@@ -5,32 +5,33 @@ use App\Core\Controller;
 use App\Models\Equipement;
 use App\Models\Pret;
 
-class PretController extends Controller
+class PretController
 {
     public function formulaire(): void
     {
-        $valeurs = [
+        $equipement = \Flight::request()->query->equipement ?? '';
+
+        $this->afficherFormulaire([
             'emprunteur' => '',
             'email' => '',
-            'equipement' => $this->request->get('equipement'),
+            'equipement' => $equipement,
             'date_sortie' => '',
             'date_retour' => '',
-            'remarques' => ''
-        ];
-
-        $this->afficherFormulaire($valeurs, []);
+            'remarques' => '',
+        ], []);
     }
 
     public function enregistrer(): void
     {
         $valeurs = [
-            'emprunteur' => $this->request->post('emprunteur'),
-            'email' => $this->request->post('email'),
-            'equipement' => $this->request->post('equipement'),
-            'date_sortie' => $this->request->post('date_sortie'),
-            'date_retour' => $this->request->post('date_retour'),
-            'remarques' => $this->request->post('remarques')
+            'emprunteur' => \Flight::request()->data->emprunteur ?? '',
+            'email' => \Flight::request()->data->email ?? '',
+            'equipement' => \Flight::request()->data->equipement ?? '',
+            'date_sortie' => \Flight::request()->data->date_sortie ?? '',
+            'date_retour' => \Flight::request()->data->date_retour ?? '',
+            'remarques' => \Flight::request()->data->remarques ?? '',
         ];
+
 
         $erreurs = Pret::valider($valeurs);
 
@@ -47,24 +48,24 @@ class PretController extends Controller
         }
 
         $_SESSION['message'] = 'Prêt enregistré';
-        $this->rediriger('/equipements/' . $idEquipement);
+        rediriger('/equipements/' . $idEquipement);
     }
 
-    public function retour(int $id): void
+    public function retour(string $id): void
     {
-        $idEquipement = Pret::rendre($id);
+        $idEquipement = Pret::rendre((int)$id);
 
         if ($idEquipement === false) {
-            $this->erreur(404, 'Prêt introuvable ou déjà retourné.');
+            erreur(404, 'Prêt introuvable ou déjà retourné.');
         }
 
         $_SESSION['message'] = 'Retour enregistré';
-        $this->rediriger('/equipements/' . $idEquipement);
+        rediriger('/equipements/' . $idEquipement);
     }
 
     private function afficherFormulaire(array $valeurs, array $erreurs): void
     {
-        $this->vue('formulaire', [
+        afficher('formulaire', [
             'equipements' => Equipement::disponibles(),
             'valeurs' => $valeurs,
             'erreurs' => $erreurs
