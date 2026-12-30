@@ -45,6 +45,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 19:55 | 3      | Modifier `EquipementController` en modifiant les `vue()` par `afficher`<br>Tester si `/equipements` et `/equipements/1` fonctionne                                                                                                           |                       |                  |
 | 20:10 | 3      | Modifier `PretController` en modifiant `vue()` par `afficher` et utiliser les `Flight::request()` pour accéder aux données.<br>Tester si l'enregistrement et le retour fonctionnent                                                          |                       |                  |
 | 20:27 | 4      | Ecriture du tableau de comparaison                                                                                                                                                                                                           |                       |                  |
+| 16:49 | 5      | Ouverture et recherche où Flight transforme `@id:[0-9]+` en expression régulière<br>Tester  `GET /prets/3/retour` et regarder le code source pour savoir quelle partie du code décide de cela.                                               |                       |                  |
+| 17:09 | 5      | Regarder le code source `Route.php` et `Engine.php`                                                                                                                                                                                          |                       |                  |
 
 ### Questions posées par le TP
 
@@ -66,7 +68,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+> Réponse : Flight ajoute les en-têtes par rapport à mon routeur de la séance 4. La lecture de code source permet de voir comment fonctionne les rêquetes bloc par bloc. 
 
 ---
 
@@ -100,8 +102,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
 - **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+`Route.php` et ligne 151 (utilisation de la fonction `preg_replace_callback`)
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : 405 Method Not Allowed pour `GET /prets/3/retour`. c'est `Router.php` qui fait le matching mais c'est `Engine.php` qui décide vraiment pour le code.
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : Le code de redirection de Fligth est 303.
 
 ---
 
@@ -111,12 +114,14 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 5, niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 10min, meme apres avoir regardé la documentation de Fligt, je n'ai pas trouvé quelle partie du code décide des erreurs 404 ou 405
+- **Prompt envoyé** : Dans quelle classe du code source de Flight PHP decide les erreurs par rapport à une methode. 
+
+Ex : on fait un GET /save alors que ca doit etre un POST /save, alors ca va retourner un erreur 405
+- **Réponse retenue (résumé)** : `Router.php` est celui qui fais le matching des URL, ensuite renvoie vers `Engine.php`.
 - **Réponse rejetée ou modifiée, avec la raison** :
-- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Vérification effectuée (documentation, test, relecture du code)** : J'ai regardé le code source pour vérifier si c'est bien vrai 
 - **Apprentissage (une phrase, avec vos mots)** :
 
 ### Échange n° 2
