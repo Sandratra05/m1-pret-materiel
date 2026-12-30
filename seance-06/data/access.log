@@ -1,0 +1,6 @@
+{"date":"2026-12-30 14:37:09\n","method":"GET\n","url":"\/equipements\n","ip":"127.0.0.1\n","status":"200\n","duration":"2.27 ms\n"}
+{"date":"2026-12-30 14:37:10\n","method":"GET\n","url":"\/installHook.js.map\n","ip":"127.0.0.1\n","status":"404\n","duration":"0.31 ms\n"}
+{"date":"2026-12-30 14:37:10\n","method":"GET\n","url":"\/\n","ip":"127.0.0.1\n","status":"200\n","duration":"0.17 ms\n"}
+{"date":"2026-12-30 14:37:10\n","method":"GET\n","url":"\/installHook.js.map\n","ip":"127.0.0.1\n","status":"404\n","duration":"0.19 ms\n"}
+{"date":"2026-12-30 14:37:11\n","method":"GET\n","url":"\/prets\/nouveau\n","ip":"127.0.0.1\n","status":"200\n","duration":"1.59 ms\n"}
+{"date":"2026-12-30 14:37:11\n","method":"GET\n","url":"\/prets\/installHook.js.map\n","ip":"127.0.0.1\n","status":"404\n","duration":"0.65 ms\n"}

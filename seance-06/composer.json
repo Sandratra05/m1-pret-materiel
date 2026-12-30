@@ -1,0 +1,17 @@
+{
+    "name": "etu003126/pret-materiel",
+    "authors": [
+        {
+            "name": "Sandratra Rabenanahary",
+            "email": "sandratrahasinarivelo5@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
