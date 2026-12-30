@@ -47,6 +47,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 20:27 | 4      | Ecriture du tableau de comparaison                                                                                                                                                                                                           |                       |                  |
 | 16:49 | 5      | Ouverture et recherche où Flight transforme `@id:[0-9]+` en expression régulière<br>Tester  `GET /prets/3/retour` et regarder le code source pour savoir quelle partie du code décide de cela.                                               |                       |                  |
 | 17:09 | 5      | Regarder le code source `Route.php` et `Engine.php`                                                                                                                                                                                          |                       |                  |
+| 17:14 | 6      | Grouper les routes avec `Flight::groupe`<br>Tester si les routes fonctionnent encore                                                                                                                                                         |                       |                  |
+| 17:25 | 6      | Création du filtre et tester si ça écrit bien dans `access.log`                                                                                                                                                                              |                       |                  |
 
 ### Questions posées par le TP
 
@@ -126,10 +128,10 @@ Ex : on fait un GET /save alors que ca doit etre un POST /save, alors ca va reto
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Partie / niveau** : Partie 6, niveau 3
+- **Essai seul avant le prompt (durée, résultat)** : 15min, Je n'ai pas vu dans la documentation comment est-ce qu'on peut ecrire un fichier.
+- **Prompt envoyé** : comment est-ce que je pourrais  ajouter un filtre qui journalise chaque requête dans un fichier sur Flight ?
+- **Réponse retenue (résumé)** : Je peux ajouter un filtre `before` et un filtre `after` pour journaliser mes requêtes HTTP 
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
@@ -150,9 +152,16 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : 
+	- J'ai regarder mes anciens projets PHP pour voir comment on groupe les requêtes avec `Flight::groupe`
+	- J'ai ecrit le code 
+	- J'ai testé si le routage fonctionne
+	- J'ai regardé la documentation pour savoir comment écrire dans un fichier avec Flight PHP
+	- Je n'ai pas trouvé et j'ai demandé à l'IA
+	- L'IA m'a donné qlq bout de code pour voir comment est-ce que je pourrais faire
+	- J'ai pris chaque petit bout de code et j'ai écris à la main pour bien comprendre son fonctionnement
+- **Résultat** (captures dans `journal/seance-05/captures/`) : 
 - **Limites constatées** :
 
 ---
