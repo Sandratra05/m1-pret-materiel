@@ -56,14 +56,16 @@ For more examples and ideas, visit:
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                                        | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 18:15 | 1      | Executer les commandes docker dans le terminale<br>Regarder la documentation pour savoir ce que ca veut dire --rm                        |                       |                  |
-| 18:20 | 1      | Lancer les commande pour installer `composer` dans le conteneur et lancer `tests/modeles.php`                                            |                       |                  |
-| 18:30 | 2      | Creation et ecriture dans `apache.conf` et `entrypoint.sh`                                                                               |                       |                  |
-| 18:35 | 2      | Regarder la documentation de docker pour voir un exemple de Dockerfile<br>Completer les trous du `Dockerfile`                            |                       |                  |
-| 18:40 | 2      | Creation de `.dockerignore` et ecriture du fichier<br>Construction de l'image et lancement du conteneur.<br>Tester http://localhost:8080 |                       |                  |
-|       | 6      |                                                                                                                                          |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                                                                                                                           | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 18:15 | 1      | Executer les commandes docker dans le terminale<br>Regarder la documentation pour savoir ce que ca veut dire --rm                                                                                                                           |                       |                  |
+| 18:20 | 1      | Lancer les commande pour installer `composer` dans le conteneur et lancer `tests/modeles.php`                                                                                                                                               |                       |                  |
+| 18:30 | 2      | Creation et ecriture dans `apache.conf` et `entrypoint.sh`                                                                                                                                                                                  |                       |                  |
+| 18:35 | 2      | Regarder la documentation de docker pour voir un exemple de Dockerfile<br>Completer les trous du `Dockerfile`                                                                                                                               |                       |                  |
+| 18:40 | 2      | Creation de `.dockerignore` et ecriture du fichier<br>Construction de l'image et lancement du conteneur.<br>Tester http://localhost:8080                                                                                                    |                       |                  |
+| 18:53 | 3      | Regarder la documentation sur `docker-compose`<br>Rediger la 1ere partie du squelette du `docker-compose.yml` avec un service web, un port, un environnement et un volume<br>Adaptation de `config/config.php`                              |                       |                  |
+| 19:34 | 3      | Lancer le build et faire un prêt et vérifier que le prêt est toujours la après un `docker compose down` => Le prêt est toujours présent.<br>Lancer le projet en local avec `php -S localhost:8000 -t public/` et tester si ça marche encore |                       |                  |
+|       |        |                                                                                                                                                                                                                                             |                       |                  |
 
 ### Questions posées par le TP
 
@@ -81,7 +83,8 @@ For more examples and ideas, visit:
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+> Réponse : La configuration vient de l'environnement car on est dans un conteneur, et il serait mieux de le faire dans l'environnement pour que ca soit propre au conteneur
+> `docker compose down` supprime juste le conteneur et le réseau (network) mais `docker compose down -v` supprime aussi les volumes déclaré dans le `docker-compose.yml`
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 

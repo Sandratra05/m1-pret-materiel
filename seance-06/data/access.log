@@ -4,3 +4,9 @@
 {"date":"2026-12-30 14:37:10\n","method":"GET\n","url":"\/installHook.js.map\n","ip":"127.0.0.1\n","status":"404\n","duration":"0.19 ms\n"}
 {"date":"2026-12-30 14:37:11\n","method":"GET\n","url":"\/prets\/nouveau\n","ip":"127.0.0.1\n","status":"200\n","duration":"1.59 ms\n"}
 {"date":"2026-12-30 14:37:11\n","method":"GET\n","url":"\/prets\/installHook.js.map\n","ip":"127.0.0.1\n","status":"404\n","duration":"0.65 ms\n"}
+{"date":"2026-12-30 17:14:21\n","method":"GET\n","url":"\/\n","ip":"127.0.0.1\n","status":"200\n","duration":"2.87 ms\n"}
+{"date":"2026-12-30 17:14:22\n","method":"GET\n","url":"\/equipements\n","ip":"127.0.0.1\n","status":"200\n","duration":"3.03 ms\n"}
+{"date":"2026-12-30 17:14:23\n","method":"GET\n","url":"\/prets\/nouveau\n","ip":"127.0.0.1\n","status":"200\n","duration":"2.54 ms\n"}
+{"date":"2026-12-30 17:14:23\n","method":"GET\n","url":"\/equipements\n","ip":"127.0.0.1\n","status":"200\n","duration":"0.75 ms\n"}
+{"date":"2026-12-30 17:14:25\n","method":"GET\n","url":"\/equipements?q=&etat=Disponible\n","ip":"127.0.0.1\n","status":"200\n","duration":"0.83 ms\n"}
+{"date":"2026-12-30 17:14:29\n","method":"GET\n","url":"\/equipements?q=&etat=\n","ip":"127.0.0.1\n","status":"200\n","duration":"5.28 ms\n"}
