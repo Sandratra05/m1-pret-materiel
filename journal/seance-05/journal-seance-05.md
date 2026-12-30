@@ -5,10 +5,10 @@
 | **Numéro ETU**                            | ETU003126                                           |
 | **Nom et prénom**                         | RABENANAHARY Sandratra                              |
 | **Date**                                  | 29/12/2026                                          |
-| **Durée réelle**                          |                                                     |
+| **Durée réelle**                          | 6h                                                  |
 | **Dépôt public**                          | https://github.com/Sandratra05/m1-pret-materiel     |
 | **Chemin de ce journal**                  | `journal/seance-05/journal-seance-05.md`            |
-| **Dernier commit**                        |                                                     |
+| **Dernier commit**                        | Séance 5 : Terminé                                  |
 | **Système et version de Composer et PHP** | Linux (Ubuntu 26.04) et Composer 2.9.5 et PHP 8.5.4 |
 
 ---
@@ -170,60 +170,84 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Composer comporte déjà plusieurs fonctions et librairies qu'on pourrait directement utiliser, alors ce serait un plus dans un projet PHP 
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> Parce que composer.lock comporte les dépendances du projet, si on veu t installer les dependances dans un autre PC, on ne fait que `composer install` et `vendor/` est créé
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> En utilisant `Flight::route`, Flight peut associer une route à une méthode de contrôleur.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Flight ajoute les en-têtes par rapport à mon routeur de la séance 4.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> La validation des données avec `Validateur.php`'
+> L'accès aux données.
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> Un micro-framework permet d'avoir une structure qu'on peut directement adopter.
+> On peut s'en passer si on veut créer notre propre framework ou si notre projet est assez grand et a besoin d'un plus grand framework. 
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
-- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Une notion maintenant claire** : Routage
+- **Une notion encore floue** : 
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) : 
+- **Part du travail assistée par l'IA** (estimation en %) : 40
 - **Résultat de l'installation de Docker (pour la séance 6)** :
-  1.
-  2.
-  3.
+  1. docker --version
+Docker version 29.8.2, build 7fc2dff
+  2. docker run hello-world
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the "hello-world" image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+
 - **Question à poser en début de séance 6** :
 
 ### Niveau perçu après la séance
 
-| Compétence | 1 | 2 | 3 | 4 |
-|---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Compétence                                                         | 1   | 2   | 3   | 4   |
+| ------------------------------------------------------------------ | --- | --- | --- | --- |
+| Utiliser Composer (`require`, `install`, `dump-autoload`)          | ☐   | ☐   | ☒   | ☐   |
+| Déclarer des routes avec contraintes                               | ☐   | ☐   | ☒   | ☐   |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐   | ☐   | ☒   | ☐   |
+| Lire le code source d'une bibliothèque                             | ☐   | ☒   | ☐   | ☐   |
+| Comparer code maison et framework                                  | ☐   | ☒   | ☐   | ☐   |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
-- [ ] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-05/` du dépôt public
-- [ ] Captures dans `journal/seance-05/captures/`
-- [ ] Sources placées dans `seance-05/`, commits poussés
-- [ ] Tag `seance-05` créé et poussé
+- [x] `composer install`, `php init.php`, `php tests/modeles.php` et `php -S localhost:8000 -t public` fonctionnent
+- [x] `composer.json` et `composer.lock` versionnés, `vendor/` ignoré
+- [x] Numéro ETU renseigné en tête de journal
+- [x] Journal placé dans `journal/seance-05/` du dépôt public
+- [x] Captures dans `journal/seance-05/captures/`
+- [x] Sources placées dans `seance-05/`, commits poussés
+- [x] Tag `seance-05` créé et poussé
