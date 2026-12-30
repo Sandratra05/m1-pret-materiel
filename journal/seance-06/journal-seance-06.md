@@ -56,14 +56,14 @@ For more examples and ideas, visit:
 
 ## 2. Journal des étapes
 
-| Heure | Partie | Actions réalisées                                                                                                 | Difficulté rencontrée | Solution trouvée |
-| ----- | ------ | ----------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
-| 18:15 | 1      | Executer les commandes docker dans le terminale<br>Regarder la documentation pour savoir ce que ca veut dire --rm |                       |                  |
-| 18:20 | 1      | Lancer les commande pour installer `composer` dans le conteneur et lancer `tests/modeles.php`                     |                       |                  |
-|       | 3      |                                                                                                                   |                       |                  |
-|       | 4      |                                                                                                                   |                       |                  |
-|       | 5      |                                                                                                                   |                       |                  |
-|       | 6      |                                                                                                                   |                       |                  |
+| Heure | Partie | Actions réalisées                                                                                                                        | Difficulté rencontrée | Solution trouvée |
+| ----- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | ---------------- |
+| 18:15 | 1      | Executer les commandes docker dans le terminale<br>Regarder la documentation pour savoir ce que ca veut dire --rm                        |                       |                  |
+| 18:20 | 1      | Lancer les commande pour installer `composer` dans le conteneur et lancer `tests/modeles.php`                                            |                       |                  |
+| 18:30 | 2      | Creation et ecriture dans `apache.conf` et `entrypoint.sh`                                                                               |                       |                  |
+| 18:35 | 2      | Regarder la documentation de docker pour voir un exemple de Dockerfile<br>Completer les trous du `Dockerfile`                            |                       |                  |
+| 18:40 | 2      | Creation de `.dockerignore` et ecriture du fichier<br>Construction de l'image et lancement du conteneur.<br>Tester http://localhost:8080 |                       |                  |
+|       | 6      |                                                                                                                                          |                       |                  |
 
 ### Questions posées par le TP
 
@@ -75,7 +75,9 @@ For more examples and ideas, visit:
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+> Réponse : On copie les deux en premier parce qu'on doit installer les dépendances du projet en premier, en plus juste après la copie il y a un `composer install`
+> S'il n'y a aucun modification, la 2e construction se fait très vite. 
+> Apache sert `public/` car le projet a un point d'entrée unique qui est `index.php` qui est dans le dossier `public/`
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
